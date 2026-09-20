@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>N. Karpaga Ganesan — macOS Portfolio</title>
+    <meta name="description" content="Awwwards-worthy macOS Dark-Mode Desktop Web Portfolio of N. Karpaga Ganesan — AI & Full-Stack Systems Engineer (B.Tech CSBS @ RIT Chennai).">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="macos-dark">
+
+    <!-- ==========================================================================
+         1. INITIAL APPLE BOOT LOADING SCREEN
+         ========================================================================== -->
+    <div class="boot-screen" id="bootScreen">
+        <div class="boot-container">
+            <div class="apple-boot-logo">
+                <img src="apple-logo.png" alt="Apple" class="apple-boot-img">
+            </div>
+            <div class="boot-progress-bar">
+                <div class="boot-progress-fill" id="bootProgressFill"></div>
+            </div>
+            <p class="boot-status" id="bootStatus">Starting macOS Sequoia...</p>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         2. macOS TOP MENU BAR
+         ========================================================================== -->
+    <header class="macos-menubar" id="topMenuBar">
+        <div class="menubar-left">
+            <!-- Apple Logo Dropdown Trigger -->
+            <div class="menu-item has-dropdown" id="appleMenuBtn">
+                <span class="apple-logo-icon"></span>
+                <div class="dropdown-menu" id="appleDropdown">
+                    <div class="dropdown-item" data-action="open-app" data-target="settings">About This Mac</div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-item" data-action="open-app" data-target="settings">System Settings...</div>
+                    <div class="dropdown-item" data-action="open-app" data-target="finder">App Store...</div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-item" data-action="sleep">Sleep</div>
+                    <div class="dropdown-item" data-action="restart">Restart...</div>
+                    <div class="dropdown-item" data-action="shutdown">Shut Down...</div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-item" data-action="lock">Lock Screen</div>
+                </div>
+            </div>
+
+            <!-- Active Application Name -->
+            <span class="menu-item app-title" id="activeAppName">Finder</span>
+
+            <!-- Standard macOS Menus -->
+            <div class="menu-item has-dropdown">
+                <span>File</span>
+                <div class="dropdown-menu">
+                    <div class="dropdown-item" data-action="open-app" data-target="finder">New Finder Window</div>
+                    <div class="dropdown-item" data-action="open-app" data-target="terminal">New Terminal</div>
+                    <div class="dropdown-divider"></div>
+                    <div class="dropdown-item" data-action="open-app" data-target="preview">View Resume</div>
+                    <div class="dropdown-item" data-action="close-active">Close Window <span class="shortcut">⌘W</span></div>
+                </div>
+            </div>
+            <div class="menu-item has-dropdown">
+                <span>Edit</span>
+                <div class="dropdown-menu">
+                    <div class="dropdown-item" data-action="copy-email">Copy Contact Email</div>
+                    <div class="dropdown-item" data-action="open-app" data-target="notes">New Note</div>
+                </div>
+            </div>
+            <div class="menu-item has-dropdown">
+                <span>View</span>
+                <div class="dropdown-menu">
+                    <div class="dropdown-item" data-action="reset-windows">Tile All Windows</div>
+                    <div class="dropdown-item" data-action="minimize-all">Hide All Windows <span class="shortcut">⌘H</span></div>
+                </div>
+            </div>
+            <div class="menu-item has-dropdown">
+                <span>Go</span>
+                <div class="dropdown-menu">
+                    <div class="dropdown-item" data-action="open-app" data-target="safari">Safari (Live Web)</div>
+                    <div class="dropdown-item" data-action="open-app" data-target="finder">Projects</div>
+                    <div class="dropdown-item" data-action="open-app" data-target="notes">Experience &amp; Education</div>
+                    <div class="dropdown-item" data-action="open-app" data-target="terminal">CLI Terminal</div>
+                </div>
+            </div>
+            <div class="menu-item has-dropdown">
+                <span>Help</span>
+                <div class="dropdown-menu">
+                    <div class="dropdown-item" data-action="open-app" data-target="terminal" data-cmd="help">Terminal Help</div>
+                    <div class="dropdown-item" data-action="open-app" data-target="mail">Contact Karpaga</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menubar-right">
+            <!-- Quick "Hire Me / Resume" Pill Button -->
+            <button class="hire-me-pill" id="hireMeBtn" title="View & Download Resume">
+                <i data-lucide="sparkles"></i>
+                <span>Hire Me / Resume</span>
+            </button>
+
+            <!-- Control Center & System Indicators -->
+            <div class="system-status-group">
+                <span class="status-icon" title="Wi-Fi Connected"><i data-lucide="wifi"></i></span>
+                <div class="battery-indicator" title="Battery 100% (Charged)">
+                    <span class="battery-pct">100%</span>
+                    <i data-lucide="battery"></i>
+                </div>
+                <span class="status-icon" id="controlCenterBtn" title="Control Center"><i data-lucide="sliders"></i></span>
+            </div>
+
+            <!-- Live IST Digital Clock -->
+            <div class="clock-display" id="clockDisplay" title="Indian Standard Time (IST)">
+                <span class="clock-date" id="clockDate">Sat Sep 19</span>
+                <span class="clock-time" id="clockTime">14:35:00</span>
+                <span class="clock-tz">IST</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         3. DESKTOP WORKSPACE & ICONS
+         ========================================================================== -->
+    <main class="macos-desktop" id="desktop">
+        <!-- Live Galaxy & Cosmic Nebula Background Canvas -->
+        <canvas id="galaxyCanvas" class="desktop-galaxy-canvas"></canvas>
+
+        <!-- Desktop Wallpaper Texture & Ambient Glow -->
+        <div class="desktop-ambient-glow"></div>
+        <div class="desktop-grid-lines"></div>
+
+        <!-- Desktop Shortcuts -->
+        <div class="desktop-icons-container">
+            <div class="desktop-icon" data-action="open-app" data-target="finder">
+                <div class="icon-visual folder-icon"><i data-lucide="hard-drive"></i></div>
+                <span class="icon-label">Macintosh HD</span>
+            </div>
+            <div class="desktop-icon" data-action="open-app" data-target="safari">
+                <div class="icon-visual safari-desktop-icon"><i data-lucide="compass"></i></div>
+                <span class="icon-label">Safari</span>
+            </div>
+            <div class="desktop-icon" data-action="open-app" data-target="finder">
+                <div class="icon-visual folder-icon"><i data-lucide="folder"></i></div>
+                <span class="icon-label">Projects</span>
+            </div>
+            <div class="desktop-icon" data-action="open-app" data-target="preview">
+                <div class="icon-visual pdf-icon"><i data-lucide="file-text"></i></div>
+                <span class="icon-label">Resume.pdf</span>
+            </div>
+            <div class="desktop-icon" data-action="open-app" data-target="terminal">
+                <div class="icon-visual terminal-icon"><i data-lucide="terminal"></i></div>
+                <span class="icon-label">Terminal</span>
+            </div>
+        </div>
+
+        <!-- ======================================================================
+             WINDOW 1: TERMINAL.APP
+             ====================================================================== -->
+        <div class="macos-window terminal-window active" id="win-terminal" data-app="terminal">
+            <div class="window-header">
+                <div class="traffic-lights">
+                    <button class="traffic-btn close" title="Close"><span class="glyph">×</span></button>
+                    <button class="traffic-btn minimize" title="Minimize"><span class="glyph">−</span></button>
+                    <button class="traffic-btn maximize" title="Maximize"><span class="glyph">+</span></button>
+                </div>
+                <div class="window-title">
+                    <i data-lucide="terminal" class="title-icon"></i>
+                    <span>nkganesan@macbook-pro: ~ (zsh)</span>
+                </div>
+                <div class="window-header-actions">
+                    <span class="terminal-badge">80×24</span>
+                </div>
+            </div>
+            <div class="window-body terminal-body" id="terminalBody">
+                <div class="terminal-output" id="terminalOutput">
+                    <div class="term-line term-welcome">Last login: <span id="termLoginTime">Sat Sep 19 14:30:00</span> on ttys001</div>
+                    <div class="term-line term-banner">
+                        <pre class="ascii-art">
+   _  __                      ___                   
+  / |/ /__ ________  ___ ____/ _ \___ ____  ___ ___ 
+ /    / _ `/ __/ _ \/ _ `/ _ `/ // / _ `/ _ \/ -_|_-< 
+/_/|_/\_,_/_/ / .__/\_,_/\_,_/\___/\_,_/_//_/\__/___/ 
+             /_/                                        
+                        </pre>
+                        <p class="term-highlight">AI &amp; Full-Stack Systems Engineer · B.Tech CSBS @ RIT Chennai</p>
+                        <p class="term-dim">Type <span class="term-cmd-badge">help</span> to view available interactive commands.</p>
+                    </div>
+                </div>
+                <div class="terminal-input-row">
+                    <span class="term-prompt">nkganesan@macbook-pro ~ % </span>
+                    <input type="text" class="term-input" id="termInput" autofocus autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================================
+             WINDOW 2: FINDER.APP (PROJECTS EXPLORER)
+             ====================================================================== -->
+        <div class="macos-window finder-window" id="win-finder" data-app="finder">
+            <div class="window-header">
+                <div class="traffic-lights">
+                    <button class="traffic-btn close" title="Close"><span class="glyph">×</span></button>
+                    <button class="traffic-btn minimize" title="Minimize"><span class="glyph">−</span></button>
+                    <button class="traffic-btn maximize" title="Maximize"><span class="glyph">+</span></button>
+                </div>
+                <div class="window-title">
+                    <i data-lucide="folder" class="title-icon"></i>
+                    <span>Projects — Karpaga Ganesan's Work</span>
+                </div>
+                <div class="finder-header-search">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search projects..." id="finderSearchInput">
+                </div>
+            </div>
+            <div class="window-body finder-body">
+                <!-- Finder Sidebar -->
+                <aside class="finder-sidebar">
+                    <div class="sidebar-section">
+                        <span class="sidebar-title">Favorites</span>
+                        <ul class="sidebar-list">
+                            <li class="sidebar-item active" data-filter="all">
+                                <i data-lucide="folder"></i>
+                                <span>All Projects</span>
+                                <span class="count-badge">5</span>
+                            </li>
+                            <li class="sidebar-item" data-filter="ai">
+                                <i data-lucide="cpu"></i>
+                                <span>AI &amp; Agentic</span>
+                                <span class="count-badge">2</span>
+                            </li>
+                            <li class="sidebar-item" data-filter="mobile">
+                                <i data-lucide="briefcase"></i>
+                                <span>Mobile Apps</span>
+                                <span class="count-badge">3</span>
+                            </li>
+                            <li class="sidebar-item" data-filter="awards">
+                                <i data-lucide="award"></i>
+                                <span>Honors &amp; Awards</span>
+                                <span class="count-badge">1</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-section">
+                        <span class="sidebar-title">Tags</span>
+                        <div class="sidebar-tags">
+                            <span class="tag-chip"><span class="dot green"></span> LangGraph</span>
+                            <span class="tag-chip"><span class="dot blue"></span> Flutter</span>
+                            <span class="tag-chip"><span class="dot orange"></span> Spring Boot</span>
+                            <span class="tag-chip"><span class="dot purple"></span> Computer Vision</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Finder Main Content Grid -->
+                <section class="finder-content">
+                    <div class="projects-grid" id="projectsGrid">
+                        <!-- Project 1: INDUS-AI (Flagship) -->
+                        <div class="project-mac-card flagship" data-category="ai" data-id="indus-ai">
+                            <div class="card-badge-top">Flagship · 2026</div>
+                            <div class="project-card-icon"><i data-lucide="cpu"></i></div>
+                            <h3 class="project-card-title">INDUS-AI</h3>
+                            <p class="project-card-sub">Sovereign Industrial Agentic AI Workbench</p>
+                            <div class="project-card-tags">
+                                <span>LangGraph</span>
+                                <span>LanceDB</span>
+                                <span>Ollama/vLLM</span>
+                                <span>Docker</span>
+                            </div>
+                            <button class="btn-preview-project">Inspect Details ↗</button>
+                        </div>
+
+                        <!-- Project 2: SmartSync -->
+                        <div class="project-mac-card" data-category="mobile" data-id="smartsync">
+                            <div class="card-badge-top">Security · 2025</div>
+                            <div class="project-card-icon"><i data-lucide="wifi"></i></div>
+                            <h3 class="project-card-title">SmartSync</h3>
+                            <p class="project-card-sub">Hybrid Geofence-Based Smart Attendance</p>
+                            <div class="project-card-tags">
+                                <span>React Native</span>
+                                <span>Spring Boot</span>
+                                <span>PostgreSQL</span>
+                                <span>Supabase</span>
+                            </div>
+                            <button class="btn-preview-project">Inspect Details ↗</button>
+                        </div>
+
+                        <!-- Project 3: Automated Attendance -->
+                        <div class="project-mac-card award-card" data-category="ai awards" data-id="automated-attendance">
+                            <div class="card-badge-top award-badge">★ Silver Medal Winner</div>
+                            <div class="project-card-icon"><i data-lucide="award"></i></div>
+                            <h3 class="project-card-title">Automated Attendance</h3>
+                            <p class="project-card-sub">Face-Recognition Computer Vision System</p>
+                            <div class="project-card-tags">
+                                <span>Python</span>
+                                <span>Face API</span>
+                                <span>Computer Vision</span>
+                            </div>
+                            <button class="btn-preview-project">Inspect Details ↗</button>
+                        </div>
+
+                        <!-- Project 4: MicroHeal -->
+                        <div class="project-mac-card" data-category="mobile" data-id="microheal">
+                            <div class="card-badge-top">Internship · 2025</div>
+                            <div class="project-card-icon"><i data-lucide="briefcase"></i></div>
+                            <h3 class="project-card-title">MicroHeal</h3>
+                            <p class="project-card-sub">Production Gut-Health Tracking App (Spinacle)</p>
+                            <div class="project-card-tags">
+                                <span>Flutter</span>
+                                <span>Real-time APIs</span>
+                                <span>Mobile UX</span>
+                            </div>
+                            <button class="btn-preview-project">Inspect Details ↗</button>
+                        </div>
+
+                        <!-- Project 5: RIT Canteen App -->
+                        <div class="project-mac-card" data-category="mobile" data-id="canteen-app">
+                            <div class="card-badge-top">Campus · 2024</div>
+                            <div class="project-card-icon"><i data-lucide="hard-drive"></i></div>
+                            <h3 class="project-card-title">RIT Canteen App</h3>
+                            <p class="project-card-sub">Digital Food Ordering &amp; Order Tracking</p>
+                            <div class="project-card-tags">
+                                <span>Flutter</span>
+                                <span>Firebase</span>
+                                <span>OTP Auth</span>
+                            </div>
+                            <button class="btn-preview-project">Inspect Details ↗</button>
+                        </div>
+                    </div>
+
+                    <!-- Project Detail Sheet / Modal -->
+                    <div class="project-detail-sheet" id="projectDetailSheet">
+                        <div class="sheet-header">
+                            <h4 id="sheetTitle">INDUS-AI</h4>
+                            <button class="btn-close-sheet" id="btnCloseSheet"><i data-lucide="x"></i></button>
+                        </div>
+                        <div class="sheet-content" id="sheetContent">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ======================================================================
+             WINDOW: SAFARI.APP (WEB BROWSER)
+             ====================================================================== -->
+        <div class="macos-window safari-window" id="win-safari" data-app="safari">
+            <div class="window-header safari-header">
+                <div class="traffic-lights">
+                    <button class="traffic-btn close" title="Close"><span class="glyph">×</span></button>
+                    <button class="traffic-btn minimize" title="Minimize"><span class="glyph">−</span></button>
+                    <button class="traffic-btn maximize" title="Maximize"><span class="glyph">+</span></button>
+                </div>
+                
+                <div class="safari-nav-controls">
+                    <button class="safari-btn" id="safariBackBtn" title="Back"><i data-lucide="chevron-left"></i></button>
+                    <button class="safari-btn" id="safariForwardBtn" title="Forward"><i data-lucide="chevron-right"></i></button>
+                </div>
+
+                <div class="safari-address-bar">
+                    <i data-lucide="lock" class="lock-icon"></i>
+                    <input type="text" class="safari-url-input" id="safariUrlInput" value="https://nk-portfolio-sepia.vercel.app" placeholder="Search or enter website URL">
+                    <button class="safari-reload-btn" id="safariReloadBtn" title="Reload"><i data-lucide="rotate-cw"></i></button>
+                </div>
+
+                <div class="safari-header-actions">
+                    <a href="https://nk-portfolio-sepia.vercel.app" target="_blank" class="safari-btn" id="safariExternalLink" title="Open in External Tab">
+                        <i data-lucide="external-link"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Safari Tab Bar -->
+            <div class="safari-tabs-bar">
+                <div class="safari-tab active" data-tab="interactive">
+                    <i data-lucide="sparkles" class="tab-icon"></i>
+                    <span class="tab-title">N. Karpaga Ganesan — Live Web</span>
+                </div>
+                <div class="safari-tab" data-tab="iframe">
+                    <i data-lucide="globe" class="tab-icon"></i>
+                    <span class="tab-title">Vercel Deployment (Iframe)</span>
+                </div>
+                <div class="safari-tab" data-tab="github">
+                    <i data-lucide="github" class="tab-icon"></i>
+                    <span class="tab-title">GitHub: NKARPAGAGANESAN</span>
+                </div>
+            </div>
+
+            <!-- Safari Bookmarks Bar -->
+            <div class="safari-bookmarks-bar">
+                <span class="bookmark-item active" data-tab="interactive"><i data-lucide="sparkles"></i> Live Web App</span>
+                <span class="bookmark-item" data-tab="iframe"><i data-lucide="globe"></i> Vercel Frame</span>
+                <span class="bookmark-item" data-tab="github"><i data-lucide="github"></i> GitHub Repositories</span>
+                <a href="https://nk-portfolio-sepia.vercel.app" target="_blank" class="bookmark-item live-link-pill"><i data-lucide="external-link"></i> Open Vercel Site ↗</a>
+                <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="bookmark-item"><i data-lucide="code"></i> GitHub Profile ↗</a>
+            </div>
+
+            <!-- Safari Viewport -->
+            <div class="window-body safari-body" id="safariBody">
+                <!-- ==========================================================
+                     TAB VIEW 1: LIVE INTERACTIVE WEB APPLICATION
+                     ========================================================== -->
+                <div class="safari-tab-view active" id="tabView-interactive">
+                    <div class="live-web-container">
+                        <!-- Live Web Navbar -->
+                        <nav class="live-web-nav">
+                            <div class="live-nav-brand">
+                                <span class="brand-logo">NK<span>GAN</span></span>
+                                <span class="live-status-pill">
+                                    <span class="status-pulse-dot"></span>
+                                    <span>Live Production · Vercel</span>
+                                </span>
+                            </div>
+                            <div class="live-nav-links">
+                                <a href="#live-overview" class="live-nav-link active">Overview</a>
+                                <a href="#live-demos" class="live-nav-link">Live Demos</a>
+                                <a href="#live-projects" class="live-nav-link">Projects</a>
+                                <a href="https://nk-portfolio-sepia.vercel.app" target="_blank" class="live-nav-btn">
+                                    <span>Launch Site</span>
+                                    <i data-lucide="external-link"></i>
+                                </a>
+                            </div>
+                        </nav>
+
+                        <!-- Live Web Hero -->
+                        <section class="live-web-hero" id="live-overview">
+                            <div class="hero-badge">AI &amp; FULL-STACK SYSTEMS ENGINEER</div>
+                            <h1 class="hero-title">N. Karpaga <span class="text-gradient">Ganesan</span></h1>
+                            <p class="hero-subtitle">
+                                B.Tech Computer Science &amp; Business Systems undergraduate at <strong>Rajalakshmi Institute of Technology, Chennai</strong>.
+                                Specialized in Sovereign Agentic AI Workbenches, Computer Vision, and Production Mobile Applications.
+                            </p>
+                            
+                            <div class="hero-metrics-row">
+                                <div class="metric-card">
+                                    <span class="metric-val">7.6</span>
+                                    <span class="metric-lbl">CSBS CGPA</span>
+                                </div>
+                                <div class="metric-card">
+                                    <span class="metric-val">5+</span>
+                                    <span class="metric-lbl">Production Projects</span>
+                                </div>
+                                <div class="metric-card">
+                                    <span class="metric-val">★ Silver</span>
+                                    <span class="metric-lbl">Technical Showcase</span>
+                                </div>
+                                <div class="metric-card">
+                                    <span class="metric-val">LangGraph</span>
+                                    <span class="metric-lbl">RAG &amp; LanceDB</span>
+                                </div>
+                            </div>
+
+                            <div class="hero-actions-row">
+                                <a href="https://nk-portfolio-sepia.vercel.app" target="_blank" class="btn-live-primary">
+                                    <i data-lucide="external-link"></i>
+                                    <span>Open Live Site (New Tab)</span>
+                                </a>
+                                <button class="btn-live-secondary" onclick="openWindow('preview')">
+                                    <i data-lucide="file-text"></i>
+                                    <span>Inspect ATS Resume</span>
+                                </button>
+                                <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="btn-live-ghost">
+                                    <i data-lucide="github"></i>
+                                    <span>GitHub Profile</span>
+                                </a>
+                            </div>
+                        </section>
+
+                        <!-- Live Interactive Demos Section -->
+                        <section class="live-demos-section" id="live-demos">
+                            <div class="section-head-bar">
+                                <div>
+                                    <h3 class="section-heading">Interactive Project Demos</h3>
+                                    <p class="section-subtext">Interact live with simulated production system workflows right inside Safari.</p>
+                                </div>
+                                <span class="badge-live-tag">Interactive Playground</span>
+                            </div>
+
+                            <div class="demos-grid">
+                                <!-- Demo 1: INDUS-AI Workbench -->
+                                <div class="demo-card">
+                                    <div class="demo-card-head">
+                                        <div class="demo-badge ai">AI WORKBENCH DEMO</div>
+                                        <span class="demo-model-badge">Ollama / vLLM · LanceDB</span>
+                                    </div>
+                                    <h4 class="demo-title">INDUS-AI — Sovereign RAG Query Playground</h4>
+                                    <p class="demo-desc">Simulate confidential industrial document querying with semantic vector retrieval.</p>
+                                    
+                                    <div class="demo-query-box">
+                                        <div class="demo-input-row">
+                                            <i data-lucide="search" class="query-icon"></i>
+                                            <input type="text" id="demoRagInput" class="demo-input" placeholder="Ask INDUS-AI a question or click a sample..." value="Verify turbine vibration tolerances from report">
+                                            <button id="btnRunRagDemo" class="btn-run-demo"><i data-lucide="play"></i> Run</button>
+                                        </div>
+                                        <div class="sample-pills-row">
+                                            <span class="sample-pill" data-query="Verify turbine vibration tolerances from report">Turbine Specs</span>
+                                            <span class="sample-pill" data-query="Explain LanceDB vector indexing method">LanceDB Vectors</span>
+                                            <span class="sample-pill" data-query="Summarize confidential safety protocol">Safety Protocol</span>
+                                        </div>
+                                        <div class="demo-output-terminal" id="demoRagOutput">
+                                            <div class="term-log-line text-green">&gt; Initializing local LangGraph state-graph...</div>
+                                            <div class="term-log-line text-blue">&gt; Querying LanceDB table: 'industrial_docs' [similarity: 0.942]</div>
+                                            <div class="term-log-line text-yellow">&gt; Model response (on-premise Ollama / vLLM):</div>
+                                            <div class="term-response-body">
+                                                <strong>TOLERANCE SPECIFICATION:</strong> Maximum permissible radial vibration is <strong>2.8 mm/s RMS</strong> under full load. Exceeding 4.5 mm/s triggers automated emergency shutdown.
+                                                <span class="evidence-tag">Evidence: doc_turb_2026.pdf (p. 42) · Latency: 148ms</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Demo 2: SmartSync Geofence Simulator -->
+                                <div class="demo-card">
+                                    <div class="demo-card-head">
+                                        <div class="demo-badge mobile">GEOFENCE ATTENDANCE DEMO</div>
+                                        <span class="demo-model-badge">React Native · Spring Boot</span>
+                                    </div>
+                                    <h4 class="demo-title">SmartSync — Classroom BSSID Attendance Validator</h4>
+                                    <p class="demo-desc">Simulates location geofencing combined with registered access-point BSSID validation.</p>
+                                    
+                                    <div class="demo-geofence-box">
+                                        <div class="geofence-status-grid">
+                                            <div class="geo-stat-item">
+                                                <span class="lbl">Classroom Coordinates</span>
+                                                <span class="val">12.9856° N, 80.0528° E</span>
+                                            </div>
+                                            <div class="geo-stat-item">
+                                                <span class="lbl">Detected Wi-Fi BSSID</span>
+                                                <span class="val" id="demoBssidVal">18:64:72:A1:B3:9F</span>
+                                            </div>
+                                            <div class="geo-stat-item">
+                                                <span class="lbl">Distance to Access Point</span>
+                                                <span class="val text-green" id="demoDistanceVal">4.2 meters (Inside)</span>
+                                            </div>
+                                            <div class="geo-stat-item">
+                                                <span class="lbl">Validation Status</span>
+                                                <span class="val text-green" id="demoGeoStatus">✓ Geofence Verified</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="geofence-actions">
+                                            <button id="btnSimulateCheckIn" class="btn-geofence-action">
+                                                <i data-lucide="check-circle"></i>
+                                                <span>Simulate Attendance Check-In</span>
+                                            </button>
+                                            <span class="geofence-result-chip" id="geofenceResultChip">
+                                                Ready for check-in
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Live Filterable Projects Section -->
+                        <section class="live-projects-section" id="live-projects">
+                            <div class="section-head-bar">
+                                <div>
+                                    <h3 class="section-heading">Featured Production Projects</h3>
+                                    <p class="section-subtext">Engineered by N. Karpaga Ganesan with production-grade architectures.</p>
+                                </div>
+                                <div class="live-filter-pills">
+                                    <button class="live-filter-pill active" data-filter="all">All (5)</button>
+                                    <button class="live-filter-pill" data-filter="ai">AI &amp; RAG</button>
+                                    <button class="live-filter-pill" data-filter="mobile">Mobile &amp; Backend</button>
+                                    <button class="live-filter-pill" data-filter="award">Awards</button>
+                                </div>
+                            </div>
+
+                            <div class="live-projects-grid" id="liveProjectsGrid">
+                                <!-- INDUS-AI -->
+                                <div class="live-project-card" data-category="ai">
+                                    <div class="card-top">
+                                        <span class="category-pill ai">AI &amp; Agentic</span>
+                                        <span class="year-lbl">2026</span>
+                                    </div>
+                                    <h4 class="card-title">INDUS-AI — Sovereign Agentic Workbench</h4>
+                                    <p class="card-desc">Privacy-first agentic AI workbench querying confidential industrial documents using LangGraph, LanceDB, Docker, and Ollama/vLLM.</p>
+                                    <div class="tech-tags-row">
+                                        <span>Python</span><span>LangGraph</span><span>LanceDB</span><span>Ollama</span><span>Docker</span>
+                                    </div>
+                                    <div class="card-footer-links">
+                                        <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="card-link"><i data-lucide="github"></i> View Repo ↗</a>
+                                        <button class="card-btn-inspect" onclick="openWindow('finder')">Inspect in Finder</button>
+                                    </div>
+                                </div>
+
+                                <!-- SmartSync -->
+                                <div class="live-project-card" data-category="mobile">
+                                    <div class="card-top">
+                                        <span class="category-pill mobile">Mobile &amp; Backend</span>
+                                        <span class="year-lbl">2025</span>
+                                    </div>
+                                    <h4 class="card-title">SmartSync — Hybrid Geofence Attendance</h4>
+                                    <p class="card-desc">Classroom geofencing and Wi-Fi BSSID verification for tamper-proof mobile attendance validation with Spring Boot and React Native.</p>
+                                    <div class="tech-tags-row">
+                                        <span>React Native</span><span>Spring Boot</span><span>PostgreSQL</span><span>JWT</span>
+                                    </div>
+                                    <div class="card-footer-links">
+                                        <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="card-link"><i data-lucide="github"></i> View Repo ↗</a>
+                                        <button class="card-btn-inspect" onclick="openWindow('finder')">Inspect in Finder</button>
+                                    </div>
+                                </div>
+
+                                <!-- Automated Face Recognition -->
+                                <div class="live-project-card" data-category="award ai">
+                                    <div class="card-top">
+                                        <span class="category-pill award">★ Silver Medal Winner</span>
+                                        <span class="year-lbl">2025</span>
+                                    </div>
+                                    <h4 class="card-title">Automated Face Recognition Attendance</h4>
+                                    <p class="card-desc">Award-winning computer vision system performing automated facial identification from camera feeds for classroom logging.</p>
+                                    <div class="tech-tags-row">
+                                        <span>Python</span><span>Computer Vision</span><span>Face API</span><span>OpenCV</span>
+                                    </div>
+                                    <div class="card-footer-links">
+                                        <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="card-link"><i data-lucide="github"></i> View Repo ↗</a>
+                                        <button class="card-btn-inspect" onclick="openWindow('finder')">Inspect in Finder</button>
+                                    </div>
+                                </div>
+
+                                <!-- MicroHeal -->
+                                <div class="live-project-card" data-category="mobile">
+                                    <div class="card-top">
+                                        <span class="category-pill mobile">Spinacle Internship</span>
+                                        <span class="year-lbl">2025</span>
+                                    </div>
+                                    <h4 class="card-title">MicroHeal — Gut-Health Tracking App</h4>
+                                    <p class="card-desc">Engineered for Spinacle: a Flutter mobile application for tracking gut health, personalized wellness metrics, and real-time backend synchronization.</p>
+                                    <div class="tech-tags-row">
+                                        <span>Flutter</span><span>Dart</span><span>Real-Time APIs</span><span>State Management</span>
+                                    </div>
+                                    <div class="card-footer-links">
+                                        <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="card-link"><i data-lucide="github"></i> View Repo ↗</a>
+                                        <button class="card-btn-inspect" onclick="openWindow('finder')">Inspect in Finder</button>
+                                    </div>
+                                </div>
+
+                                <!-- RIT Canteen App -->
+                                <div class="live-project-card" data-category="mobile">
+                                    <div class="card-top">
+                                        <span class="category-pill mobile">Campus Application</span>
+                                        <span class="year-lbl">2024</span>
+                                    </div>
+                                    <h4 class="card-title">RIT Canteen App — Digital Ordering</h4>
+                                    <p class="card-desc">Digital food ordering Android application engineered with Flutter, Firebase real-time database, and OTP-based student authentication.</p>
+                                    <div class="tech-tags-row">
+                                        <span>Flutter</span><span>Firebase</span><span>OTP Auth</span><span>NoSQL</span>
+                                    </div>
+                                    <div class="card-footer-links">
+                                        <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="card-link"><i data-lucide="github"></i> View Repo ↗</a>
+                                        <button class="card-btn-inspect" onclick="openWindow('finder')">Inspect in Finder</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- ==========================================================
+                     TAB VIEW 2: VERCEL DEPLOYMENT IFRAME (WITH SAFE FALLBACK)
+                     ========================================================== -->
+                <div class="safari-tab-view" id="tabView-iframe">
+                    <div class="safari-iframe-container">
+                        <div class="safari-iframe-notice-bar">
+                            <div class="notice-text">
+                                <i data-lucide="globe"></i>
+                                <span>Direct Iframe View: Loading <code>https://nk-portfolio-sepia.vercel.app</code></span>
+                            </div>
+                            <a href="https://nk-portfolio-sepia.vercel.app" target="_blank" class="btn-open-direct">
+                                <span>Open Live in New Tab</span>
+                                <i data-lucide="external-link"></i>
+                            </a>
+                        </div>
+                        <div class="safari-loading-bar" id="safariIframeLoader"></div>
+                        <iframe src="https://nk-portfolio-sepia.vercel.app" 
+                                class="safari-live-iframe" 
+                                id="safariLiveIframe" 
+                                title="N. Karpaga Ganesan Vercel Deployment"
+                                allow="fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"></iframe>
+                    </div>
+                </div>
+
+                <!-- ==========================================================
+                     TAB VIEW 3: GITHUB PROFILE & REPOSITORIES
+                     ========================================================== -->
+                <div class="safari-tab-view" id="tabView-github">
+                    <div class="safari-security-banner">
+                        <i data-lucide="info"></i>
+                        <span>GitHub security policy restricts direct iframe embedding.</span>
+                        <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="banner-link">
+                            Open Live on GitHub ↗
+                        </a>
+                    </div>
+                    <div class="github-webpage" style="overflow-y: auto; flex: 1;">
+                        <div class="gh-profile-header">
+                            <div class="gh-avatar">NK</div>
+                            <div class="gh-meta">
+                                <h2>N. Karpaga Ganesan</h2>
+                                <span class="gh-username">@NKARPAGAGANESAN</span>
+                                <p class="gh-bio">Computer Science &amp; Business Systems undergraduate focused on AI Agents, LangGraph, RAG, and Full-Stack Engineering.</p>
+                                <div class="gh-links">
+                                    <span><i data-lucide="map-pin"></i> Chennai, India</span>
+                                    <a href="mailto:nkganesan31@gmail.com"><i data-lucide="mail"></i> nkganesan31@gmail.com</a>
+                                    <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="gh-follow-btn"><i data-lucide="github"></i> View Profile on GitHub ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                        <h3 class="gh-pinned-title">Pinned Repositories</h3>
+                        <div class="gh-repos-grid">
+                            <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="gh-repo-card">
+                                <div class="repo-name"><i data-lucide="folder-git-2"></i> INDUS-AI</div>
+                                <p class="repo-desc">Sovereign Industrial Agentic AI Workbench using LangGraph, LanceDB, and Ollama/vLLM.</p>
+                                <div class="repo-meta-row">
+                                    <span class="lang-dot python"></span> Python
+                                    <span>Public</span>
+                                </div>
+                            </a>
+                            <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="gh-repo-card">
+                                <div class="repo-name"><i data-lucide="folder-git-2"></i> SmartSync</div>
+                                <p class="repo-desc">Hybrid Geofence-Based Smart Attendance System with React Native &amp; Spring Boot.</p>
+                                <div class="repo-meta-row">
+                                    <span class="lang-dot java"></span> Java / TypeScript
+                                    <span>Public</span>
+                                </div>
+                            </a>
+                            <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="gh-repo-card">
+                                <div class="repo-name"><i data-lucide="folder-git-2"></i> Automated-Attendance</div>
+                                <p class="repo-desc">Face-recognition attendance recording system (Silver Medal Winner).</p>
+                                <div class="repo-meta-row">
+                                    <span class="lang-dot python"></span> Python
+                                    <span>Public</span>
+                                </div>
+                            </a>
+                            <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="gh-repo-card">
+                                <div class="repo-name"><i data-lucide="folder-git-2"></i> RIT-Canteen-App</div>
+                                <p class="repo-desc">Digital food ordering Android application built with Flutter and Firebase.</p>
+                                <div class="repo-meta-row">
+                                    <span class="lang-dot dart"></span> Dart / Flutter
+                                    <span>Public</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================================
+             WINDOW 3: NOTES.APP (ABOUT & BACKGROUND)
+             ====================================================================== -->
+        <div class="macos-window notes-window" id="win-notes" data-app="notes">
+            <div class="window-header">
+                <div class="traffic-lights">
+                    <button class="traffic-btn close" title="Close"><span class="glyph">×</span></button>
+                    <button class="traffic-btn minimize" title="Minimize"><span class="glyph">−</span></button>
+                    <button class="traffic-btn maximize" title="Maximize"><span class="glyph">+</span></button>
+                </div>
+                <div class="window-title">
+                    <i data-lucide="file-text" class="title-icon"></i>
+                    <span>Notes — Karpaga Ganesan</span>
+                </div>
+            </div>
+            <div class="window-body notes-body">
+                <!-- Notes Left Sidebar -->
+                <aside class="notes-sidebar">
+                    <div class="notes-search-bar">
+                        <i data-lucide="search"></i>
+                        <span>Search all notes</span>
+                    </div>
+                    <ul class="notes-list">
+                        <li class="note-list-item active" data-note="about">
+                            <div class="note-item-title">About Karpaga Ganesan</div>
+                            <div class="note-item-meta">14:20 · AI &amp; Full-Stack Systems</div>
+                            <div class="note-item-snippet">Undergraduate focused on Artificial Intelligence, Machine Learning...</div>
+                        </li>
+                        <li class="note-list-item" data-note="education">
+                            <div class="note-item-title">Education &amp; RIT Chennai</div>
+                            <div class="note-item-meta">Yesterday · B.Tech CSBS (2024–2028)</div>
+                            <div class="note-item-snippet">Rajalakshmi Institute of Technology, CGPA: 7.6 / 10...</div>
+                        </li>
+                        <li class="note-list-item" data-note="experience">
+                            <div class="note-item-title">Spinacle Internship</div>
+                            <div class="note-item-meta">Aug 2025 · App Developer Intern</div>
+                            <div class="note-item-snippet">Engineered MicroHeal, a Flutter-based mobile application...</div>
+                        </li>
+                        <li class="note-list-item" data-note="awards">
+                            <div class="note-item-title">Honors &amp; Silver Medal</div>
+                            <div class="note-item-meta">2025 · College Project Showcase</div>
+                            <div class="note-item-snippet">Awarded Silver Medal for Automated Face Recognition System...</div>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Notes Right Pane -->
+                <article class="notes-content-pane" id="notesContentPane">
+                    <div class="note-timestamp" id="noteTimestamp">September 19, 2026 at 2:20 PM</div>
+                    <div class="note-content-body" id="noteContentBody">
+                        <!-- Populated by JS -->
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- ======================================================================
+             WINDOW 4: PREVIEW.APP (RESUME VIEWER)
+             ====================================================================== -->
+        <div class="macos-window preview-window" id="win-preview" data-app="preview">
+            <div class="window-header">
+                <div class="traffic-lights">
+                    <button class="traffic-btn close" title="Close"><span class="glyph">×</span></button>
+                    <button class="traffic-btn minimize" title="Minimize"><span class="glyph">−</span></button>
+                    <button class="traffic-btn maximize" title="Maximize"><span class="glyph">+</span></button>
+                </div>
+                <div class="window-title">
+                    <i data-lucide="file-text" class="title-icon"></i>
+                    <span>N_Karpaga_Ganesan_Resume.pdf — Preview</span>
+                </div>
+                <div class="preview-actions">
+                    <a href="mailto:nkganesan31@gmail.com?subject=Job%20Opportunity" class="btn-mac-action">
+                        <i data-lucide="mail"></i> Contact
+                    </a>
+                    <button class="btn-mac-primary" id="btnDownloadResume">
+                        <i data-lucide="download"></i> Download PDF
+                    </button>
+                </div>
+            </div>
+            <div class="window-body preview-body">
+                <div class="resume-paper">
+                    <!-- Resume Header -->
+                    <header class="resume-head">
+                        <h1 class="res-name">N. Karpaga Ganesan</h1>
+                        <p class="res-contact-row">
+                            <span>Chennai, India</span> • 
+                            <span>+91 82488 19462</span> • 
+                            <a href="mailto:nkganesan31@gmail.com">nkganesan31@gmail.com</a> • 
+                            <a href="https://github.com/NKARPAGAGANESAN" target="_blank">github.com/NKARPAGAGANESAN</a> • 
+                            <a href="https://nk-portfolio-sepia.vercel.app" target="_blank">nk-portfolio-sepia.vercel.app</a>
+                        </p>
+                    </header>
+
+                    <!-- Professional Summary -->
+                    <section class="res-section">
+                        <h2 class="res-heading">PROFESSIONAL SUMMARY</h2>
+                        <p class="res-summary-text">
+                            Computer Science and Business Systems undergraduate focused on Artificial Intelligence, Machine Learning, and Data-driven software engineering. Experienced in developing practical applications involving data processing, computer vision, REST APIs, databases, and AI workflows. Interested in building reliable ML/AI systems from data preparation and model development through backend integration and deployment.
+                        </p>
+                    </section>
+
+                    <!-- Education -->
+                    <section class="res-section">
+                        <h2 class="res-heading">EDUCATION</h2>
+                        <div class="res-item">
+                            <div class="res-row-between">
+                                <strong>Rajalakshmi Institute of Technology</strong>
+                                <span>Chennai, India</span>
+                            </div>
+                            <div class="res-row-between italic">
+                                <span>B.Tech in Computer Science and Business Systems (CSBS); CGPA: 7.6/10</span>
+                                <span>2024 – 2028</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Technical Skills -->
+                    <section class="res-section">
+                        <h2 class="res-heading">TECHNICAL SKILLS</h2>
+                        <ul class="res-skills-list">
+                            <li><strong>Programming Languages:</strong> Python, Java, JavaScript, SQL</li>
+                            <li><strong>Machine Learning &amp; Data:</strong> NumPy, pandas, scikit-learn, Exploratory Data Analysis (EDA), Data Preprocessing, Data Visualization, Statistical Analysis</li>
+                            <li><strong>AI &amp; Computer Vision:</strong> Computer Vision, Face Recognition, LLM Applications, AI Agents</li>
+                            <li><strong>Backend &amp; APIs:</strong> Spring Boot, Flask, REST APIs, JWT Authentication</li>
+                            <li><strong>Frontend &amp; Mobile:</strong> React Native, Flutter, HTML, CSS, JavaScript</li>
+                            <li><strong>Databases:</strong> PostgreSQL, Supabase, SQL Server, Firebase</li>
+                            <li><strong>Developer Tools:</strong> Git, GitHub</li>
+                        </ul>
+                    </section>
+
+                    <!-- Experience -->
+                    <section class="res-section">
+                        <h2 class="res-heading">EXPERIENCE</h2>
+                        <div class="res-item">
+                            <div class="res-row-between">
+                                <strong>App Developer Intern</strong>
+                                <span>July 2025 – August 2025</span>
+                            </div>
+                            <div class="res-row-between italic">
+                                <span>Spinacle</span>
+                                <span>Remote</span>
+                            </div>
+                            <ul class="res-bullets">
+                                <li>Developed <strong>MicroHeal</strong>, a Flutter-based mobile application focused on gut-health tracking.</li>
+                                <li>Implemented application features using Flutter and integrated backend services for real-time data handling.</li>
+                                <li>Collaborated with the development team to implement application features based on real user requirements.</li>
+                                <li>Worked on a live production project, gaining hands-on experience with production-oriented development workflows.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Featured Projects -->
+                    <section class="res-section">
+                        <h2 class="res-heading">FEATURED PROJECTS</h2>
+                        
+                        <div class="res-project-item">
+                            <div class="res-row-between">
+                                <strong>INDUS-AI — Sovereign Industrial Agentic AI Workbench</strong>
+                            </div>
+                            <p class="res-tech">Tech Stack: Python, LangGraph, LLMs, RAG, LanceDB, Docker, Ollama/vLLM</p>
+                            <ul class="res-bullets">
+                                <li>Developed a local, privacy-focused agentic AI workbench for querying confidential industrial documents and engineering reports.</li>
+                                <li>Implemented a state-based AI workflow for routing user requests between document retrieval, reasoning, multimodal analysis, and computational tools.</li>
+                                <li>Built document retrieval workflows using LanceDB for grounding responses in internal technical documentation.</li>
+                                <li>Integrated local open-weight language models for on-premise inference without requiring external model APIs.</li>
+                                <li>Implemented evidence-based response generation using retrieved document context and validation rules.</li>
+                                <li>Designed the system for restricted-network environments with controlled model execution and data access.</li>
+                            </ul>
+                        </div>
+
+                        <div class="res-project-item">
+                            <div class="res-row-between">
+                                <strong>SmartSync — Hybrid Geofence-Based Smart Attendance System</strong>
+                            </div>
+                            <p class="res-tech">Tech Stack: React Native, Spring Boot, PostgreSQL, Supabase, JWT, REST APIs</p>
+                            <ul class="res-bullets">
+                                <li>Developed a mobile attendance system combining classroom geofencing and Wi-Fi BSSID verification for location-aware attendance validation.</li>
+                                <li>Built the React Native frontend to collect and transmit student, device, Wi-Fi BSSID, and location information.</li>
+                                <li>Developed Spring Boot REST APIs for authentication, attendance processing, and classroom validation.</li>
+                                <li>Implemented JWT-based authentication and database integration for secure attendance management.</li>
+                                <li>Designed classroom verification around registered access-point BSSIDs rather than relying solely on network IP addresses.</li>
+                            </ul>
+                        </div>
+
+                        <div class="res-project-item">
+                            <div class="res-row-between">
+                                <strong>Automated Attendance System</strong>
+                            </div>
+                            <p class="res-tech">Tech Stack: Python, Face API, Computer Vision</p>
+                            <ul class="res-bullets">
+                                <li>Developed an automated student attendance system using face-recognition technology.</li>
+                                <li>Integrated a face-recognition API for identifying registered students from captured facial images.</li>
+                                <li>Tested the system for automated attendance recording in a controlled college environment.</li>
+                                <li>Awarded Silver Medal at the college project showcase for innovation and practical execution.</li>
+                            </ul>
+                        </div>
+
+                        <div class="res-project-item">
+                            <div class="res-row-between">
+                                <strong>RIT Canteen App</strong>
+                            </div>
+                            <p class="res-tech">Tech Stack: Flutter, Firebase, OTP Authentication</p>
+                            <ul class="res-bullets">
+                                <li>Developed an Android application for digital canteen ordering with OTP-based user authentication.</li>
+                                <li>Implemented digital food ordering and real-time order tracking.</li>
+                                <li>Integrated Firebase services for backend data management and application functionality.</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Achievements -->
+                    <section class="res-section">
+                        <h2 class="res-heading">ACHIEVEMENTS</h2>
+                        <p class="res-bullets">
+                            <strong>Silver Medal:</strong> Automated Face Recognition / Attendance Project, College Project Showcase.
+                        </p>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================================
+             WINDOW 5: MAIL.APP (CONTACT INQUIRY)
+             ====================================================================== -->
+        <div class="macos-window mail-window" id="win-mail" data-app="mail">
+            <div class="window-header">
+                <div class="traffic-lights">
+                    <button class="traffic-btn close" title="Close"><span class="glyph">×</span></button>
+                    <button class="traffic-btn minimize" title="Minimize"><span class="glyph">−</span></button>
+                    <button class="traffic-btn maximize" title="Maximize"><span class="glyph">+</span></button>
+                </div>
+                <div class="window-title">
+                    <i data-lucide="mail" class="title-icon"></i>
+                    <span>New Message — nkganesan31@gmail.com</span>
+                </div>
+            </div>
+            <div class="window-body mail-body">
+                <div class="mail-form-header">
+                    <div class="mail-field-row">
+                        <span class="mail-field-label">To:</span>
+                        <span class="mail-recipient-chip">
+                            N. Karpaga Ganesan &lt;nkganesan31@gmail.com&gt;
+                        </span>
+                        <button class="btn-copy-chip" id="btnCopyEmailInMail" title="Copy email address">
+                            <i data-lucide="copy"></i> Copy
+                        </button>
+                    </div>
+                    <div class="mail-field-row">
+                        <span class="mail-field-label">Subject:</span>
+                        <input type="text" class="mail-subject-input" id="mailSubject" value="Collaboration / Full-Time Engineering Opportunity">
+                    </div>
+                </div>
+                <div class="mail-compose-area">
+                    <textarea class="mail-textarea" id="mailBodyText" placeholder="Hi Karpaga, I came across your portfolio and would like to connect regarding..."></textarea>
+                </div>
+                <div class="mail-footer">
+                    <div class="mail-quick-info">
+                        <span><i data-lucide="phone"></i> +91 82488 19462</span>
+                        <span><i data-lucide="map-pin"></i> Chennai, India</span>
+                    </div>
+                    <div class="mail-footer-actions">
+                        <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="btn-mac-action">
+                            <i data-lucide="github"></i> GitHub
+                        </a>
+                        <button class="btn-mac-primary" id="btnSendMail">
+                            <i data-lucide="send"></i> Send via Client
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================================
+             WINDOW 6: SETTINGS.APP (ABOUT THIS MAC)
+             ====================================================================== -->
+        <div class="macos-window settings-window" id="win-settings" data-app="settings">
+            <div class="window-header">
+                <div class="traffic-lights">
+                    <button class="traffic-btn close" title="Close"><span class="glyph">×</span></button>
+                    <button class="traffic-btn minimize" title="Minimize"><span class="glyph">−</span></button>
+                    <button class="traffic-btn maximize" title="Maximize"><span class="glyph">+</span></button>
+                </div>
+                <div class="window-title">
+                    <i data-lucide="settings" class="title-icon"></i>
+                    <span>About This Mac</span>
+                </div>
+            </div>
+            <div class="window-body settings-body">
+                <div class="macbook-visual">
+                    <div class="mac-screen-mock">
+                        <span class="mock-apple"></span>
+                        <span class="mock-name">Karpaga's MacBook Pro</span>
+                    </div>
+                </div>
+                <div class="mac-specs-list">
+                    <h3 class="mac-model-title">MacBook Pro 16-inch, 2026</h3>
+                    <div class="spec-row-item">
+                        <span class="spec-name">Chip:</span>
+                        <span class="spec-detail">Apple M3 Max (16-core CPU / 40-core GPU)</span>
+                    </div>
+                    <div class="spec-row-item">
+                        <span class="spec-name">Memory:</span>
+                        <span class="spec-detail">36 GB Unified LPDDR5</span>
+                    </div>
+                    <div class="spec-row-item">
+                        <span class="spec-name">Engineer:</span>
+                        <span class="spec-detail">N. Karpaga Ganesan (AI / Backend / Mobile)</span>
+                    </div>
+                    <div class="spec-row-item">
+                        <span class="spec-name">Degree:</span>
+                        <span class="spec-detail">B.Tech CSBS @ Rajalakshmi Institute of Technology (7.6 CGPA)</span>
+                    </div>
+                    <div class="spec-row-item">
+                        <span class="spec-name">macOS:</span>
+                        <span class="spec-detail">Sequoia 15.4 (Build 24E213)</span>
+                    </div>
+                    <div class="storage-bar-group">
+                        <div class="storage-labels">
+                            <span>Storage</span>
+                            <span>842 GB available of 1 TB</span>
+                        </div>
+                        <div class="storage-progress">
+                            <div class="seg apps" style="width: 25%" title="AI Models & Projects"></div>
+                            <div class="seg dev" style="width: 15%" title="Docker & Codebases"></div>
+                            <div class="seg system" style="width: 10%" title="System"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==========================================================================
+         4. macOS FLOATING DOCK (WITH MAGNIFICATION & ACTIVE DOTS)
+         ========================================================================== -->
+    <footer class="macos-dock-container" id="dockContainer">
+        <div class="macos-dock" id="dock">
+            <!-- Finder -->
+            <div class="dock-item" data-app="finder" title="Finder">
+                <div class="dock-tooltip">Finder</div>
+                <div class="dock-icon-wrapper finder-icon">
+                    <svg viewBox="0 0 100 100" width="48" height="48">
+                        <rect width="100" height="100" rx="22" fill="#007aff"/>
+                        <path d="M50 20c-16.5 0-30 13.5-30 30 0 12.3 7.4 22.8 18 27.3V65h-8v-8h8V45h-8v-8h8c0-11 9-20 20-20s20 9 20 20h8v8h-8v12h8v8h-8v12.3c10.6-4.5 18-15 18-27.3 0-16.5-13.5-30-30-30z" fill="#fff" opacity="0.9"/>
+                        <circle cx="38" cy="45" r="5" fill="#000"/>
+                        <circle cx="62" cy="45" r="5" fill="#000"/>
+                        <path d="M38 65c6 6 18 6 24 0" stroke="#000" stroke-width="4" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                <span class="dock-dot" id="dot-finder"></span>
+            </div>
+
+            <!-- Safari -->
+            <div class="dock-item" data-app="safari" title="Safari">
+                <div class="dock-tooltip">Safari</div>
+                <div class="dock-icon-wrapper safari-icon">
+                    <div class="mac-app-sq safari-sq">
+                        <i data-lucide="compass"></i>
+                    </div>
+                </div>
+                <span class="dock-dot" id="dot-safari"></span>
+            </div>
+
+            <!-- Terminal -->
+            <div class="dock-item active" data-app="terminal" title="Terminal">
+                <div class="dock-tooltip">Terminal</div>
+                <div class="dock-icon-wrapper terminal-icon">
+                    <div class="mac-app-sq terminal-sq">
+                        <span class="term-sym">&gt;_</span>
+                    </div>
+                </div>
+                <span class="dock-dot active" id="dot-terminal"></span>
+            </div>
+
+            <!-- Notes -->
+            <div class="dock-item" data-app="notes" title="Notes">
+                <div class="dock-tooltip">Notes</div>
+                <div class="dock-icon-wrapper notes-icon">
+                    <div class="mac-app-sq notes-sq">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                </div>
+                <span class="dock-dot" id="dot-notes"></span>
+            </div>
+
+            <!-- Preview / Resume -->
+            <div class="dock-item" data-app="preview" title="Preview (Resume)">
+                <div class="dock-tooltip">Resume.pdf</div>
+                <div class="dock-icon-wrapper preview-icon">
+                    <div class="mac-app-sq preview-sq">
+                        <i data-lucide="file"></i>
+                    </div>
+                </div>
+                <span class="dock-dot" id="dot-preview"></span>
+            </div>
+
+            <!-- Mail -->
+            <div class="dock-item" data-app="mail" title="Mail">
+                <div class="dock-tooltip">Mail</div>
+                <div class="dock-icon-wrapper mail-icon">
+                    <div class="mac-app-sq mail-sq">
+                        <i data-lucide="mail"></i>
+                    </div>
+                </div>
+                <span class="dock-dot" id="dot-mail"></span>
+            </div>
+
+            <div class="dock-divider"></div>
+
+            <!-- GitHub -->
+            <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="dock-item" title="GitHub Profile">
+                <div class="dock-tooltip">GitHub</div>
+                <div class="dock-icon-wrapper github-icon">
+                    <div class="mac-app-sq github-sq">
+                        <i data-lucide="github"></i>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Settings -->
+            <div class="dock-item" data-app="settings" title="System Settings">
+                <div class="dock-tooltip">Settings</div>
+                <div class="dock-icon-wrapper settings-icon">
+                    <div class="mac-app-sq settings-sq">
+                        <i data-lucide="settings"></i>
+                    </div>
+                </div>
+                <span class="dock-dot" id="dot-settings"></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         5. MOBILE FALLBACK (iOS STYLE HOME SCREEN FOR SCREENS < 768px)
+         ========================================================================== -->
+    <div class="ios-mobile-screen" id="mobileScreen">
+        <!-- iOS Status Bar -->
+        <div class="ios-status-bar">
+            <span class="ios-time" id="iosClock">14:35</span>
+            <div class="ios-dynamic-island">
+                <span class="island-dot"></span>
+                <span class="island-text">N. Karpaga Ganesan</span>
+            </div>
+            <div class="ios-icons">
+                <i data-lucide="wifi"></i>
+                <i data-lucide="battery"></i>
+            </div>
+        </div>
+
+        <!-- iOS Profile Widget -->
+        <div class="ios-widget-card">
+            <div class="ios-widget-top">
+                <div class="ios-avatar">NK</div>
+                <div class="ios-widget-info">
+                    <h2>N. Karpaga Ganesan</h2>
+                    <p>AI &amp; Full-Stack Systems Engineer</p>
+                    <span class="ios-badge">B.Tech CSBS @ RIT Chennai</span>
+                </div>
+            </div>
+            <p class="ios-widget-desc">
+                Building sovereign agentic AI workbenches, computer vision systems, and production mobile applications.
+            </p>
+            <div class="ios-widget-actions">
+                <button class="ios-btn-primary" data-action="open-app" data-target="preview">
+                    <i data-lucide="file-text"></i> Resume
+                </button>
+                <button class="ios-btn-secondary" data-action="open-app" data-target="mail">
+                    <i data-lucide="mail"></i> Contact
+                </button>
+            </div>
+        </div>
+
+        <!-- iOS App Grid -->
+        <div class="ios-app-grid">
+            <div class="ios-app-item" data-action="open-app" data-target="finder">
+                <div class="ios-app-icon finder"><i data-lucide="folder"></i></div>
+                <span class="ios-app-name">Projects</span>
+            </div>
+            <div class="ios-app-item" data-action="open-app" data-target="safari">
+                <div class="ios-app-icon safari"><i data-lucide="compass"></i></div>
+                <span class="ios-app-name">Safari</span>
+            </div>
+            <div class="ios-app-item" data-action="open-app" data-target="terminal">
+                <div class="ios-app-icon terminal"><i data-lucide="terminal"></i></div>
+                <span class="ios-app-name">Terminal</span>
+            </div>
+            <div class="ios-app-item" data-action="open-app" data-target="notes">
+                <div class="ios-app-icon notes"><i data-lucide="file-text"></i></div>
+                <span class="ios-app-name">Notes</span>
+            </div>
+            <div class="ios-app-item" data-action="open-app" data-target="preview">
+                <div class="ios-app-icon preview"><i data-lucide="file"></i></div>
+                <span class="ios-app-name">Resume</span>
+            </div>
+            <div class="ios-app-item" data-action="open-app" data-target="mail">
+                <div class="ios-app-icon mail"><i data-lucide="mail"></i></div>
+                <span class="ios-app-name">Mail</span>
+            </div>
+            <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="ios-app-item">
+                <div class="ios-app-icon github"><i data-lucide="github"></i></div>
+                <span class="ios-app-name">GitHub</span>
+            </a>
+            <div class="ios-app-item" data-action="open-app" data-target="settings">
+                <div class="ios-app-icon settings"><i data-lucide="settings"></i></div>
+                <span class="ios-app-name">Settings</span>
+            </div>
+        </div>
+
+        <!-- iOS Bottom Bar Indicator -->
+        <div class="ios-home-indicator"></div>
+    </div>
+
+    <!-- ==========================================================================
+         6. CORE JAVASCRIPT: BOOT, WINDOW MANAGER, TERMINAL CLI, DOCK & EVENTS
+         ========================================================================== -->
+    <script>
+        // ----------------------------------------------------------------------
+        // DATA REPOSITORY: Projects, Notes & Details from Resume
+        // ----------------------------------------------------------------------
+        const PORTFOLIO_DATA = {
+            projects: {
+                "indus-ai": {
+                    title: "INDUS-AI",
+                    subtitle: "Sovereign Industrial Agentic AI Workbench",
+                    category: "AI & Agentic Systems",
+                    year: "2026",
+                    stack: ["Python", "LangGraph", "LLMs", "RAG", "LanceDB", "Docker", "Ollama/vLLM"],
+                    summary: "Developed a local, privacy-focused agentic AI workbench engineered for querying confidential industrial documents and engineering reports without leaking sensitive enterprise data.",
+                    bullets: [
+                        "Implemented a state-based AI workflow using LangGraph for routing user requests between document retrieval, reasoning, multimodal analysis, and computational tools.",
+                        "Built high-speed vector retrieval workflows using LanceDB for grounding responses in internal technical documentation.",
+                        "Integrated local open-weight language models via Ollama / vLLM for on-premise inference without requiring external model APIs.",
+                        "Implemented strict evidence-based response generation using retrieved document context and validation rules.",
+                        "Designed for restricted-network environments with containerized Docker execution and fine-grained data access."
+                    ],
+                    github: "https://github.com/NKARPAGAGANESAN"
+                },
+                "smartsync": {
+                    title: "SmartSync",
+                    subtitle: "Hybrid Geofence-Based Smart Attendance System",
+                    category: "Mobile & Backend",
+                    year: "2025",
+                    stack: ["React Native", "Spring Boot", "PostgreSQL", "Supabase", "JWT", "REST APIs"],
+                    summary: "Developed a mobile attendance system combining classroom geofencing and Wi-Fi BSSID verification for location-aware attendance validation.",
+                    bullets: [
+                        "Built the React Native frontend to collect and transmit student, device, Wi-Fi BSSID, and location information.",
+                        "Developed Spring Boot REST APIs for authentication, attendance processing, and classroom validation.",
+                        "Implemented JWT-based authentication and database integration for secure attendance management.",
+                        "Designed classroom verification around registered access-point BSSIDs rather than relying solely on network IP addresses."
+                    ],
+                    github: "https://github.com/NKARPAGAGANESAN"
+                },
+                "automated-attendance": {
+                    title: "Automated Attendance System",
+                    subtitle: "Computer Vision Student Attendance with Face Recognition",
+                    category: "AI & Computer Vision",
+                    year: "2025",
+                    award: "Silver Medal Winner — College Project Showcase",
+                    stack: ["Python", "Face API", "Computer Vision", "OpenCV"],
+                    summary: "Developed an automated student attendance system using face-recognition technology, awarded the Silver Medal at the college project showcase for innovation and practical execution.",
+                    bullets: [
+                        "Developed an automated student attendance system using face-recognition technology.",
+                        "Integrated a face-recognition API for identifying registered students from captured facial images.",
+                        "Tested the system for automated attendance recording in a controlled college environment.",
+                        "Awarded Silver Medal at the college project showcase for innovation and practical execution."
+                    ],
+                    github: "https://github.com/NKARPAGAGANESAN"
+                },
+                "microheal": {
+                    title: "MicroHeal",
+                    subtitle: "Real-Time Gut-Health Tracking Mobile Application",
+                    category: "Mobile Engineering",
+                    year: "2025",
+                    company: "Spinacle (Remote Internship)",
+                    stack: ["Flutter", "Dart", "Real-Time APIs", "Production Workflows"],
+                    summary: "Developed MicroHeal during my App Developer Internship at Spinacle, focusing on gut-health tracking and production-oriented development workflows.",
+                    bullets: [
+                        "Developed MicroHeal, a Flutter-based mobile application focused on gut-health tracking.",
+                        "Implemented application features using Flutter and integrated backend services for real-time data handling.",
+                        "Collaborated with the development team to implement application features based on real user requirements.",
+                        "Worked on a live production project, gaining hands-on experience with production-oriented development workflows."
+                    ],
+                    github: "https://github.com/NKARPAGAGANESAN"
+                },
+                "canteen-app": {
+                    title: "RIT Canteen App",
+                    subtitle: "Digital Ordering & Real-Time Tracking Android App",
+                    category: "Mobile & Cloud",
+                    year: "2024",
+                    stack: ["Flutter", "Firebase", "OTP Authentication", "Dart"],
+                    summary: "Full-featured Android application for campus cafeteria ordering with real-time tracking and automated notifications.",
+                    bullets: [
+                        "Developed an Android application for digital canteen ordering with OTP-based user authentication.",
+                        "Implemented digital food ordering and real-time order tracking.",
+                        "Integrated Firebase services for backend data management and application functionality."
+                    ],
+                    github: "https://github.com/NKARPAGAGANESAN"
+                }
+            },
+            notes: {
+                "about": {
+                    title: "About Karpaga Ganesan",
+                    date: "September 19, 2026 at 2:20 PM",
+                    body: `
+                        <h3>N. Karpaga Ganesan</h3>
+                        <p class="lead">AI &amp; Full-Stack Systems Engineer based in Chennai, India.</p>
+                        <p>Undergraduate in <strong>Computer Science and Business Systems (CSBS)</strong> at <strong>Rajalakshmi Institute of Technology (2024–2028)</strong> with a <strong>CGPA of 7.6 / 10</strong>.</p>
+                        <p>Focused on Artificial Intelligence, Machine Learning, and Data-driven software engineering. Experienced in developing practical applications involving data processing, computer vision, REST APIs, databases, and AI workflows.</p>
+                        <p>Passionate about building reliable ML/AI systems from data preparation and local model development through backend integration and production deployment.</p>
+                        <h4>Core Technical Competencies:</h4>
+                        <ul>
+                            <li><strong>AI &amp; Agents:</strong> LangGraph, LLM Applications, AI Agents, RAG, LanceDB, Ollama/vLLM, Computer Vision, Face Recognition</li>
+                            <li><strong>Machine Learning:</strong> NumPy, pandas, scikit-learn, EDA, Data Preprocessing, Data Visualization, Statistical Analysis</li>
+                            <li><strong>Backend &amp; Languages:</strong> Python, Java, JavaScript, SQL, Dart, Spring Boot, Flask, REST APIs, JWT</li>
+                            <li><strong>Mobile &amp; Frontend:</strong> Flutter, React Native, HTML5, CSS3</li>
+                            <li><strong>Databases &amp; Tools:</strong> PostgreSQL, Supabase, SQL Server, Firebase, Docker, Git, GitHub</li>
+                        </ul>
+                    `
+                },
+                "education": {
+                    title: "Education — Rajalakshmi Institute of Technology",
+                    date: "Yesterday at 11:15 AM",
+                    body: `
+                        <h3>Rajalakshmi Institute of Technology (RIT)</h3>
+                        <p class="lead">Chennai, India · 2024 – 2028</p>
+                        <div class="note-highlight-card">
+                            <strong>B.Tech in Computer Science and Business Systems (CSBS)</strong>
+                            <p>Current Cumulative GPA: <strong>7.6 / 10</strong></p>
+                        </div>
+                        <p>The CSBS program provides a rigorous curriculum designed in collaboration with Tata Consultancy Services (TCS), combining computer science theory, systems engineering, AI/ML, and business analytics.</p>
+                        <h4>Key Coursework:</h4>
+                        <ul>
+                            <li>Data Structures &amp; Algorithms</li>
+                            <li>Machine Learning &amp; Statistical Modeling</li>
+                            <li>Database Management &amp; Distributed Systems</li>
+                            <li>Computer Vision &amp; Deep Learning Fundamentals</li>
+                            <li>Software Engineering &amp; Agile Methodologies</li>
+                        </ul>
+                    `
+                },
+                "experience": {
+                    title: "Experience — Spinacle App Developer Intern",
+                    date: "August 2025 at 4:45 PM",
+                    body: `
+                        <h3>Spinacle — App Developer Intern</h3>
+                        <p class="lead">July 2025 – August 2025 · Remote</p>
+                        <p>During my tenure at Spinacle, I engineered <strong>MicroHeal</strong>, a Flutter-based mobile application focused on gut-health tracking and personalized wellness data.</p>
+                        <h4>Key Contributions:</h4>
+                        <ul>
+                            <li>Developed application features using Flutter and integrated backend services for real-time data handling.</li>
+                            <li>Collaborated with the development team to implement application features based on real user requirements.</li>
+                            <li>Worked on a live production project, gaining hands-on experience with production-oriented development workflows.</li>
+                            <li>Conducted testing, state management optimizations, and API payload tuning.</li>
+                        </ul>
+                    `
+                },
+                "awards": {
+                    title: "Honors & Awards — Silver Medal Winner",
+                    date: "2025 Technical Showcase",
+                    body: `
+                        <h3>Silver Medal Winner — College Project Showcase</h3>
+                        <p class="lead">Rajalakshmi Institute of Technology Showcase</p>
+                        <div class="note-highlight-card award">
+                            <strong>Automated Face Recognition Attendance System</strong>
+                            <p>Awarded Silver Medal for Technical Innovation and Practical Execution.</p>
+                        </div>
+                        <p>Recognized for designing and building an end-to-end computer vision attendance logging system that uses face recognition algorithms to identify students from live classroom feeds and log attendance records seamlessly without manual intervention.</p>
+                    `
+                }
+            }
+        };
+
+        // ----------------------------------------------------------------------
+        // 1. BOOT SCREEN SIMULATION
+        // ----------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+
+            const bootScreen = document.getElementById('bootScreen');
+            const bootFill = document.getElementById('bootProgressFill');
+            const bootStatus = document.getElementById('bootStatus');
+
+            let progress = 0;
+            let pauseTicks = 0;
+
+            const bootInterval = setInterval(() => {
+                // Handle realistic boot lags (pauses while system services load)
+                if (pauseTicks > 0) {
+                    pauseTicks--;
+                    return;
+                }
+
+                let increment;
+                if (progress < 25) {
+                    increment = Math.random() * 1.4 + 0.8;
+                    if (bootStatus) bootStatus.textContent = 'Starting macOS Sequoia...';
+                } else if (progress >= 25 && progress < 30) {
+                    increment = 0.4;
+                    if (progress >= 27 && !bootScreen.dataset.lag1) {
+                        bootScreen.dataset.lag1 = 'true';
+                        pauseTicks = 10; // Pause for ~600ms
+                        if (bootStatus) bootStatus.textContent = 'Loading kernel extensions...';
+                    }
+                } else if (progress >= 30 && progress < 65) {
+                    increment = Math.random() * 1.5 + 0.9;
+                    if (bootStatus) bootStatus.textContent = 'Mounting Macintosh HD...';
+                } else if (progress >= 65 && progress < 75) {
+                    increment = 0.3;
+                    if (progress >= 70 && !bootScreen.dataset.lag2) {
+                        bootScreen.dataset.lag2 = 'true';
+                        pauseTicks = 18; // Classic macOS lag: pause for ~1080ms
+                        if (bootStatus) bootStatus.textContent = 'Initializing macOS Sequoia...';
+                    }
+                } else if (progress >= 75 && progress < 92) {
+                    increment = Math.random() * 1.8 + 1.0;
+                    if (bootStatus) bootStatus.textContent = 'Launching window server...';
+                } else {
+                    increment = Math.random() * 2.2 + 1.2;
+                    if (bootStatus) bootStatus.textContent = 'Preparing desktop...';
+                }
+
+                progress += increment;
+
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(bootInterval);
+                    if (bootFill) bootFill.style.width = '100%';
+                    if (bootStatus) bootStatus.textContent = 'Welcome, Karpaga Ganesan';
+                    setTimeout(() => {
+                        bootScreen.classList.add('fade-out');
+                        setTimeout(() => {
+                            bootScreen.style.display = 'none';
+                            if (bootScreen.parentNode) {
+                                bootScreen.parentNode.removeChild(bootScreen);
+                            }
+                        }, 700);
+                    }, 900);
+                    return;
+                }
+                if (bootFill) bootFill.style.width = progress + '%';
+            }, 60);
+
+            // Initialize IST Clock
+            initClock();
+            setInterval(initClock, 1000);
+
+            // Initialize Window Manager
+            initWindowManager();
+
+            // Initialize Terminal CLI
+            initTerminal();
+
+            // Initialize Finder & Notes
+            initFinder();
+            initNotes();
+
+            // Initialize Safari Browser
+            initSafari();
+
+            // Initialize Live Galaxy Wallpaper
+            initGalaxyWallpaper();
+
+            // Initialize Dock Magnification
+            initDock();
+        });
+
+        // ----------------------------------------------------------------------
+        // 2. LIVE INDIAN STANDARD TIME (IST) CLOCK
+        // ----------------------------------------------------------------------
+        function initClock() {
+            const now = new Date();
+            // Format for IST (Asia/Kolkata)
+            const optionsDate = { timeZone: 'Asia/Kolkata', weekday: 'short', month: 'short', day: 'numeric' };
+            const optionsTime = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            const optionsShortTime = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false };
+
+            const dateStr = now.toLocaleDateString('en-US', optionsDate);
+            const timeStr = now.toLocaleTimeString('en-US', optionsTime);
+            const shortTimeStr = now.toLocaleTimeString('en-US', optionsShortTime);
+
+            const clockDate = document.getElementById('clockDate');
+            const clockTime = document.getElementById('clockTime');
+            const iosClock = document.getElementById('iosClock');
+            const termLoginTime = document.getElementById('termLoginTime');
+
+            if (clockDate) clockDate.textContent = dateStr;
+            if (clockTime) clockTime.textContent = timeStr;
+            if (iosClock) iosClock.textContent = shortTimeStr;
+            if (termLoginTime && !termLoginTime.dataset.set) {
+                termLoginTime.textContent = dateStr + ' ' + timeStr;
+                termLoginTime.dataset.set = "true";
+            }
+        }
+
+        // ----------------------------------------------------------------------
+        // 3. WINDOW MANAGEMENT SYSTEM (DRAGGABLE, Z-INDEX, TRAFFIC LIGHTS)
+        // ----------------------------------------------------------------------
+        let topZIndex = 20;
+
+        function bringToFront(windowEl) {
+            if (!windowEl) return;
+            topZIndex += 1;
+            windowEl.style.zIndex = topZIndex;
+
+            // Remove active from all windows, set to current
+            document.querySelectorAll('.macos-window').forEach(w => w.classList.remove('active'));
+            windowEl.classList.add('active');
+
+            // Update top menu bar app title
+            const appKey = windowEl.dataset.app;
+            const appNameEl = document.getElementById('activeAppName');
+            if (appNameEl) {
+                const names = {
+                    terminal: 'Terminal',
+                    finder: 'Finder',
+                    safari: 'Safari',
+                    notes: 'Notes',
+                    preview: 'Preview',
+                    mail: 'Mail',
+                    settings: 'System Settings'
+                };
+                appNameEl.textContent = names[appKey] || 'Finder';
+            }
+
+            // Update active dock dot
+            document.querySelectorAll('.dock-dot').forEach(d => d.classList.remove('active'));
+            const activeDot = document.getElementById(`dot-${appKey}`);
+            if (activeDot) activeDot.classList.add('active');
+        }
+
+        function openWindow(appKey) {
+            const win = document.getElementById(`win-${appKey}`);
+            if (!win) return;
+            win.classList.remove('minimized');
+            win.style.display = 'flex';
+            bringToFront(win);
+        }
+
+        function minimizeWindow(windowEl) {
+            if (!windowEl) return;
+            windowEl.classList.add('minimized');
+            setTimeout(() => {
+                windowEl.style.display = 'none';
+            }, 300);
+        }
+
+        function closeWindow(windowEl) {
+            if (!windowEl) return;
+            windowEl.style.display = 'none';
+            const appKey = windowEl.dataset.app;
+            const dot = document.getElementById(`dot-${appKey}`);
+            if (dot) dot.classList.remove('active');
+        }
+
+        function toggleMaximize(windowEl) {
+            if (!windowEl) return;
+            windowEl.classList.toggle('maximized');
+        }
+
+        function initWindowManager() {
+            const windows = document.querySelectorAll('.macos-window');
+
+            windows.forEach(win => {
+                // Bring to front on mousedown
+                win.addEventListener('mousedown', () => bringToFront(win));
+
+                // Traffic Light Buttons
+                const closeBtn = win.querySelector('.traffic-btn.close');
+                const minBtn = win.querySelector('.traffic-btn.minimize');
+                const maxBtn = win.querySelector('.traffic-btn.maximize');
+                const header = win.querySelector('.window-header');
+
+                if (closeBtn) closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeWindow(win); });
+                if (minBtn) minBtn.addEventListener('click', (e) => { e.stopPropagation(); minimizeWindow(win); });
+                if (maxBtn) maxBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMaximize(win); });
+
+                // Double-click header to maximize
+                if (header) {
+                    header.addEventListener('dblclick', () => toggleMaximize(win));
+
+                    // Draggable Window Logic
+                    let isDragging = false;
+                    let startX, startY, initialLeft, initialTop;
+
+                    header.addEventListener('mousedown', (e) => {
+                        // Don't drag if clicking buttons or search
+                        if (e.target.closest('.traffic-lights') || e.target.closest('input') || e.target.closest('button')) return;
+                        if (win.classList.contains('maximized')) return;
+
+                        isDragging = true;
+                        bringToFront(win);
+
+                        startX = e.clientX;
+                        startY = e.clientY;
+                        const rect = win.getBoundingClientRect();
+                        initialLeft = rect.left;
+                        initialTop = rect.top;
+
+                        document.addEventListener('mousemove', onMouseMove);
+                        document.addEventListener('mouseup', onMouseUp);
+                    });
+
+                    function onMouseMove(e) {
+                        if (!isDragging) return;
+                        const dx = e.clientX - startX;
+                        const dy = e.clientY - startY;
+                        win.style.left = `${initialLeft + dx}px`;
+                        win.style.top = `${Math.max(30, initialTop + dy)}px`;
+                        win.style.transform = 'none';
+                    }
+
+                    function onMouseUp() {
+                        isDragging = false;
+                        document.removeEventListener('mousemove', onMouseMove);
+                        document.removeEventListener('mouseup', onMouseUp);
+                    }
+                }
+            });
+
+            // Action triggers for opening apps (from Desktop icons, Menubar, etc.)
+            document.querySelectorAll('[data-action="open-app"]').forEach(trigger => {
+                trigger.addEventListener('click', (e) => {
+                    const target = trigger.dataset.target;
+                    openWindow(target);
+
+                    // If trigger also requests a command in terminal
+                    if (target === 'terminal' && trigger.dataset.cmd) {
+                        const termInput = document.getElementById('termInput');
+                        if (termInput) {
+                            termInput.value = trigger.dataset.cmd;
+                            handleCommand(trigger.dataset.cmd);
+                        }
+                    }
+                });
+            });
+
+            // Top Menu Bar Dropdown Toggles
+            const menuDropdowns = document.querySelectorAll('.has-dropdown');
+            menuDropdowns.forEach(menu => {
+                menu.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const isOpen = menu.classList.contains('active');
+                    menuDropdowns.forEach(m => m.classList.remove('active'));
+                    if (!isOpen) menu.classList.add('active');
+                });
+            });
+
+            document.addEventListener('click', () => {
+                menuDropdowns.forEach(m => m.classList.remove('active'));
+            });
+
+            // Hire Me Pill Button opens Resume / Preview
+            const hireMeBtn = document.getElementById('hireMeBtn');
+            if (hireMeBtn) {
+                hireMeBtn.addEventListener('click', () => openWindow('preview'));
+            }
+
+            // Copy Email Actions
+            document.querySelectorAll('[data-action="copy-email"]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    navigator.clipboard.writeText('nkganesan31@gmail.com').then(() => {
+                        alert('Copied to clipboard: nkganesan31@gmail.com');
+                    });
+                });
+            });
+
+            // Download Resume action
+            const btnDownloadResume = document.getElementById('btnDownloadResume');
+            if (btnDownloadResume) {
+                btnDownloadResume.addEventListener('click', () => {
+                    window.print();
+                });
+            }
+
+            // Copy in Mail window
+            const btnCopyEmailInMail = document.getElementById('btnCopyEmailInMail');
+            if (btnCopyEmailInMail) {
+                btnCopyEmailInMail.addEventListener('click', () => {
+                    navigator.clipboard.writeText('nkganesan31@gmail.com').then(() => {
+                        btnCopyEmailInMail.innerHTML = '<i data-lucide="check"></i> Copied!';
+                        lucide.createIcons();
+                        setTimeout(() => {
+                            btnCopyEmailInMail.innerHTML = '<i data-lucide="copy"></i> Copy';
+                            lucide.createIcons();
+                        }, 2000);
+                    });
+                });
+            }
+
+            // Send Mail via mailto
+            const btnSendMail = document.getElementById('btnSendMail');
+            if (btnSendMail) {
+                btnSendMail.addEventListener('click', () => {
+                    const subject = encodeURIComponent(document.getElementById('mailSubject').value || 'Hello');
+                    const body = encodeURIComponent(document.getElementById('mailBodyText').value || '');
+                    window.location.href = `mailto:nkganesan31@gmail.com?subject=${subject}&body=${body}`;
+                });
+            }
+        }
+
+        // ----------------------------------------------------------------------
+        // 4. TERMINAL CLI ENGINE
+        // ----------------------------------------------------------------------
+        const cmdHistory = [];
+        let historyIndex = -1;
+
+        function initTerminal() {
+            const input = document.getElementById('termInput');
+            const body = document.getElementById('terminalBody');
+
+            if (!input) return;
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const cmd = input.value.trim();
+                    if (cmd) {
+                        cmdHistory.push(cmd);
+                        historyIndex = cmdHistory.length;
+                    }
+                    handleCommand(cmd);
+                    input.value = '';
+                    if (body) body.scrollTop = body.scrollHeight;
+                } else if (e.key === 'ArrowUp') {
+                    if (cmdHistory.length > 0 && historyIndex > 0) {
+                        historyIndex--;
+                        input.value = cmdHistory[historyIndex];
+                    }
+                } else if (e.key === 'ArrowDown') {
+                    if (historyIndex < cmdHistory.length - 1) {
+                        historyIndex++;
+                        input.value = cmdHistory[historyIndex];
+                    } else {
+                        historyIndex = cmdHistory.length;
+                        input.value = '';
+                    }
+                }
+            });
+
+            // Focus input when clicking anywhere inside terminal body
+            if (body) {
+                body.addEventListener('click', () => input.focus());
+            }
+        }
+
+        function handleCommand(cmdRaw) {
+            const output = document.getElementById('terminalOutput');
+            if (!output) return;
+
+            const cmd = cmdRaw.toLowerCase().trim();
+
+            // Echo command line
+            const echoLine = document.createElement('div');
+            echoLine.className = 'term-line term-echo';
+            echoLine.innerHTML = `<span class="term-prompt">nkganesan@macbook-pro ~ % </span><span>${escapeHtml(cmdRaw)}</span>`;
+            output.appendChild(echoLine);
+
+            const resLine = document.createElement('div');
+            resLine.className = 'term-line term-result';
+
+            switch (cmd) {
+                case 'help':
+                    resLine.innerHTML = `
+<div class="term-grid-help">
+  <span class="cmd-name">whoami</span>    <span>Print professional biography and credentials</span>
+  <span class="cmd-name">projects</span>  <span>List all featured software &amp; AI projects</span>
+  <span class="cmd-name">skills</span>    <span>Display categorized technical skills breakdown</span>
+  <span class="cmd-name">experience</span><span>Display internship and work history</span>
+  <span class="cmd-name">contact</span>   <span>Display direct email, phone, and links</span>
+  <span class="cmd-name">date</span>      <span>Display current Indian Standard Time</span>
+  <span class="cmd-name">clear</span>     <span>Clear the terminal window</span>
+  <span class="cmd-name">safari</span>    <span>Launch Safari browser (Live Web)</span>
+  <span class="cmd-name">finder</span>    <span>Launch the Finder Projects Explorer</span>
+  <span class="cmd-name">notes</span>     <span>Open Notes application</span>
+  <span class="cmd-name">resume</span>    <span>Open ATS Resume viewer</span>
+</div>`;
+                    break;
+
+                case 'whoami':
+                    resLine.innerHTML = `
+<strong>N. Karpaga Ganesan</strong>
+Role: AI &amp; Full-Stack Systems Engineer
+Degree: B.Tech in Computer Science and Business Systems (CSBS)
+University: Rajalakshmi Institute of Technology, Chennai (2024 – 2028)
+CGPA: 7.6 / 10
+Focus: Sovereign Agentic AI Workbenches, Computer Vision, Spring Boot APIs, and Flutter Apps.`;
+                    break;
+
+                case 'projects':
+                    resLine.innerHTML = `
+<strong>FEATURED PROJECTS:</strong>
+1. <strong>INDUS-AI</strong> — Sovereign Industrial Agentic AI Workbench
+   Stack: Python, LangGraph, LLMs, RAG, LanceDB, Docker, Ollama/vLLM
+   Local on-premise agentic AI for querying confidential industrial documents.
+
+2. <strong>SmartSync</strong> — Hybrid Geofence-Based Smart Attendance System
+   Stack: React Native, Spring Boot, PostgreSQL, Supabase, JWT
+   Classroom geofencing + Wi-Fi BSSID verification for foolproof logging.
+
+3. <strong>Automated Attendance System</strong> [★ Silver Medal Winner]
+   Stack: Python, Face API, Computer Vision, OpenCV
+   Live facial recognition attendance in controlled college environment.
+
+4. <strong>MicroHeal</strong> — Gut-Health Tracking App (Spinacle Internship)
+   Stack: Flutter, Real-Time APIs, Production Workflows
+
+5. <strong>RIT Canteen App</strong> — Campus Ordering & Tracking
+   Stack: Flutter, Firebase, OTP Authentication`;
+                    break;
+
+                case 'skills':
+                    resLine.innerHTML = `
+<strong>TECHNICAL SKILL SETS:</strong>
+• <strong>AI &amp; Agentic:</strong> LangGraph, LLM Applications, AI Agents, RAG, LanceDB, Ollama/vLLM, Computer Vision, Face Recognition
+• <strong>Machine Learning &amp; Data:</strong> NumPy, pandas, scikit-learn, EDA, Data Preprocessing, Data Visualization
+• <strong>Programming Languages:</strong> Python, Java, JavaScript, SQL, Dart
+• <strong>Backend &amp; APIs:</strong> Spring Boot, Flask, REST APIs, JWT Authentication
+• <strong>Mobile &amp; Frontend:</strong> React Native, Flutter, HTML5, CSS3
+• <strong>Databases &amp; Dev Tools:</strong> PostgreSQL, Supabase, SQL Server, Firebase, Docker, Git, GitHub`;
+                    break;
+
+                case 'experience':
+                    resLine.innerHTML = `
+<strong>WORK EXPERIENCE:</strong>
+• <strong>Spinacle</strong> — App Developer Intern (July 2025 – August 2025 · Remote)
+  - Developed MicroHeal, a Flutter-based mobile application focused on gut-health tracking.
+  - Integrated backend services for real-time data handling.
+  - Collaborated with development team on production-oriented workflows.`;
+                    break;
+
+                case 'contact':
+                    resLine.innerHTML = `
+<strong>CONTACT CHANNELS:</strong>
+• Email:    <a href="mailto:nkganesan31@gmail.com" class="term-link">nkganesan31@gmail.com</a>
+• Phone:    +91 82488 19462
+• GitHub:   <a href="https://github.com/NKARPAGAGANESAN" target="_blank" class="term-link">github.com/NKARPAGAGANESAN</a>
+• Location: Chennai, India (Available for Global Remote)`;
+                    break;
+
+                case 'date':
+                    resLine.innerHTML = new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }) + ' IST';
+                    break;
+
+                case 'clear':
+                    output.innerHTML = '';
+                    return;
+
+                case 'safari':
+                    openWindow('safari');
+                    resLine.innerHTML = `Launching Safari.app...`;
+                    break;
+
+                case 'finder':
+                    openWindow('finder');
+                    resLine.innerHTML = `Launching Finder.app...`;
+                    break;
+
+                case 'notes':
+                    openWindow('notes');
+                    resLine.innerHTML = `Launching Notes.app...`;
+                    break;
+
+                case 'resume':
+                    openWindow('preview');
+                    resLine.innerHTML = `Opening Resume.pdf in Preview.app...`;
+                    break;
+
+                case '':
+                    return;
+
+                default:
+                    resLine.innerHTML = `<span class="term-err">zsh: command not found: ${escapeHtml(cmdRaw)}. Type <span class="term-cmd-badge">help</span> for available commands.</span>`;
+                    break;
+            }
+
+            output.appendChild(resLine);
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        // ----------------------------------------------------------------------
+        // 5. FINDER PROJECTS & DETAIL SHEET
+        // ----------------------------------------------------------------------
+        function initFinder() {
+            const sidebarItems = document.querySelectorAll('.finder-sidebar .sidebar-item');
+            const projectCards = document.querySelectorAll('.project-mac-card');
+            const sheet = document.getElementById('projectDetailSheet');
+            const btnCloseSheet = document.getElementById('btnCloseSheet');
+            const sheetTitle = document.getElementById('sheetTitle');
+            const sheetContent = document.getElementById('sheetContent');
+            const searchInput = document.getElementById('finderSearchInput');
+
+            // Sidebar Filtering
+            sidebarItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    sidebarItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+
+                    const filter = item.dataset.filter;
+                    projectCards.forEach(card => {
+                        if (filter === 'all') {
+                            card.style.display = 'flex';
+                        } else {
+                            const cats = card.dataset.category || '';
+                            card.style.display = cats.includes(filter) ? 'flex' : 'none';
+                        }
+                    });
+                });
+            });
+
+            // Search input filter
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    const query = searchInput.value.toLowerCase().trim();
+                    projectCards.forEach(card => {
+                        const text = card.innerText.toLowerCase();
+                        card.style.display = text.includes(query) ? 'flex' : 'none';
+                    });
+                });
+            }
+
+            // Click project to open Detail Sheet
+            projectCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const id = card.dataset.id;
+                    const p = PORTFOLIO_DATA.projects[id];
+                    if (!p) return;
+
+                    sheetTitle.textContent = p.title;
+                    sheetContent.innerHTML = `
+                        <div class="sheet-subhead">${p.subtitle}</div>
+                        <div class="sheet-meta-bar">
+                            <span class="sheet-pill">${p.category}</span>
+                            <span class="sheet-pill">${p.year}</span>
+                            ${p.award ? `<span class="sheet-pill award">${p.award}</span>` : ''}
+                        </div>
+                        <p class="sheet-summary">${p.summary}</p>
+                        <h4>Architectural Highlights:</h4>
+                        <ul class="sheet-bullets">
+                            ${p.bullets.map(b => `<li>${b}</li>`).join('')}
+                        </ul>
+                        <h4>Tech Stack:</h4>
+                        <div class="sheet-tech-tags">
+                            ${p.stack.map(s => `<span class="tag-pill">${s}</span>`).join('')}
+                        </div>
+                        <div class="sheet-actions">
+                            <a href="${p.github}" target="_blank" class="btn-mac-primary">
+                                <i data-lucide="github"></i> View on GitHub ↗
+                            </a>
+                        </div>
+                    `;
+                    lucide.createIcons();
+                    sheet.classList.add('active');
+                });
+            });
+
+            if (btnCloseSheet) {
+                btnCloseSheet.addEventListener('click', () => {
+                    sheet.classList.remove('active');
+                });
+            }
+        }
+
+        // ----------------------------------------------------------------------
+        // 6. NOTES APPLICATION
+        // ----------------------------------------------------------------------
+        function initNotes() {
+            const noteItems = document.querySelectorAll('.note-list-item');
+            const noteTitle = document.getElementById('noteTimestamp');
+            const noteBody = document.getElementById('noteContentBody');
+
+            function renderNote(noteKey) {
+                const note = PORTFOLIO_DATA.notes[noteKey];
+                if (!note) return;
+                if (noteTitle) noteTitle.textContent = note.date;
+                if (noteBody) noteBody.innerHTML = note.body;
+            }
+
+            noteItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    noteItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    renderNote(item.dataset.note);
+                });
+            });
+
+            // Initial render
+            renderNote('about');
+        }
+
+        // ----------------------------------------------------------------------
+        // 7. SAFARI WEB BROWSER CONTROLLER (LIVE WEB APP & SIMULATOR)
+        // ----------------------------------------------------------------------
+        function initSafari() {
+            const tabs = document.querySelectorAll('.safari-tab');
+            const bookmarkItems = document.querySelectorAll('.safari-bookmarks-bar .bookmark-item[data-tab]');
+            const urlInput = document.getElementById('safariUrlInput');
+            const tabViews = document.querySelectorAll('.safari-tab-view');
+            const reloadBtn = document.getElementById('safariReloadBtn');
+            const externalLink = document.getElementById('safariExternalLink');
+            const iframe = document.getElementById('safariLiveIframe');
+            const loader = document.getElementById('safariIframeLoader');
+            const backBtn = document.getElementById('safariBackBtn');
+            const forwardBtn = document.getElementById('safariForwardBtn');
+
+            let history = ['https://nk-portfolio-sepia.vercel.app'];
+            let historyIndex = 0;
+
+            function navigateTo(url) {
+                if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                    url = 'https://' + url;
+                }
+                if (urlInput) urlInput.value = url;
+                if (externalLink) externalLink.href = url;
+
+                if (history[historyIndex] !== url) {
+                    history = history.slice(0, historyIndex + 1);
+                    history.push(url);
+                    historyIndex = history.length - 1;
+                }
+
+                if (iframe) {
+                    if (loader) {
+                        loader.style.width = '35%';
+                        loader.style.opacity = '1';
+                    }
+                    iframe.src = url;
+                }
+            }
+
+            if (iframe && loader) {
+                iframe.addEventListener('load', () => {
+                    loader.style.width = '100%';
+                    setTimeout(() => {
+                        loader.style.opacity = '0';
+                        setTimeout(() => { loader.style.width = '0%'; }, 250);
+                    }, 300);
+                });
+            }
+
+            function switchSafariTab(tabKey) {
+                tabs.forEach(t => {
+                    t.classList.toggle('active', t.dataset.tab === tabKey);
+                });
+                bookmarkItems.forEach(b => {
+                    b.classList.toggle('active', b.dataset.tab === tabKey);
+                });
+                tabViews.forEach(v => {
+                    v.classList.remove('active');
+                });
+                const targetView = document.getElementById(`tabView-${tabKey}`);
+                if (targetView) targetView.classList.add('active');
+
+                if (tabKey === 'interactive') {
+                    const url = 'https://nk-portfolio-sepia.vercel.app';
+                    if (urlInput) urlInput.value = url;
+                    if (externalLink) externalLink.href = url;
+                } else if (tabKey === 'iframe') {
+                    const url = iframe && iframe.src ? iframe.src : 'https://nk-portfolio-sepia.vercel.app';
+                    if (urlInput) urlInput.value = url;
+                    if (externalLink) externalLink.href = url;
+                } else if (tabKey === 'github') {
+                    const url = 'https://github.com/NKARPAGAGANESAN';
+                    if (urlInput) urlInput.value = url;
+                    if (externalLink) externalLink.href = url;
+                }
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    switchSafariTab(tab.dataset.tab);
+                });
+            });
+
+            bookmarkItems.forEach(b => {
+                b.addEventListener('click', () => {
+                    switchSafariTab(b.dataset.tab);
+                    if (b.dataset.tab === 'iframe' && iframe) {
+                        navigateTo('https://nk-portfolio-sepia.vercel.app');
+                    }
+                });
+            });
+
+            // Address bar URL entry
+            if (urlInput) {
+                urlInput.addEventListener('focus', () => {
+                    urlInput.select();
+                });
+                urlInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        const val = urlInput.value.trim();
+                        if (val) {
+                            if (val.toLowerCase().includes('github.com')) {
+                                switchSafariTab('github');
+                            } else {
+                                switchSafariTab('iframe');
+                                navigateTo(val);
+                            }
+                            urlInput.blur();
+                        }
+                    }
+                });
+            }
+
+            // Reload action
+            if (reloadBtn) {
+                reloadBtn.addEventListener('click', () => {
+                    reloadBtn.classList.add('spin-anim');
+                    const activeTab = document.querySelector('.safari-tab.active')?.dataset.tab;
+                    if (activeTab === 'iframe' && iframe) {
+                        if (loader) {
+                            loader.style.width = '45%';
+                            loader.style.opacity = '1';
+                        }
+                        iframe.src = iframe.src;
+                    } else if (activeTab === 'interactive') {
+                        // Soft re-render interactive state
+                        const output = document.getElementById('demoRagOutput');
+                        if (output) {
+                            output.innerHTML = `
+                                <div class="term-log-line text-green">&gt; Initializing local LangGraph state-graph...</div>
+                                <div class="term-log-line text-blue">&gt; Querying LanceDB table: 'industrial_docs' [similarity: 0.942]</div>
+                                <div class="term-log-line text-yellow">&gt; Model response (on-premise Ollama / vLLM):</div>
+                                <div class="term-response-body">
+                                    <strong>TOLERANCE SPECIFICATION:</strong> Maximum permissible radial vibration is <strong>2.8 mm/s RMS</strong> under full load. Exceeding 4.5 mm/s triggers automated emergency shutdown.
+                                    <span class="evidence-tag">Evidence: doc_turb_2026.pdf (p. 42) · Latency: 148ms</span>
+                                </div>
+                            `;
+                        }
+                    }
+                    setTimeout(() => reloadBtn.classList.remove('spin-anim'), 600);
+                });
+            }
+
+            // Back & Forward history buttons
+            if (backBtn) {
+                backBtn.addEventListener('click', () => {
+                    if (historyIndex > 0) {
+                        historyIndex--;
+                        const url = history[historyIndex];
+                        if (urlInput) urlInput.value = url;
+                        if (externalLink) externalLink.href = url;
+                        if (iframe) iframe.src = url;
+                    }
+                });
+            }
+
+            if (forwardBtn) {
+                forwardBtn.addEventListener('click', () => {
+                    if (historyIndex < history.length - 1) {
+                        historyIndex++;
+                        const url = history[historyIndex];
+                        if (urlInput) urlInput.value = url;
+                        if (externalLink) externalLink.href = url;
+                        if (iframe) iframe.src = url;
+                    }
+                });
+            }
+
+            // ------------------------------------------------------------------
+            // LIVE DEMO 1: INDUS-AI RAG PLAYGROUND
+            // ------------------------------------------------------------------
+            const ragInput = document.getElementById('demoRagInput');
+            const btnRunRag = document.getElementById('btnRunRagDemo');
+            const ragOutput = document.getElementById('demoRagOutput');
+            const samplePills = document.querySelectorAll('.sample-pill');
+
+            const ragResponses = {
+                "Verify turbine vibration tolerances from report": {
+                    table: "industrial_docs",
+                    similarity: "0.942",
+                    spec: "TOLERANCE SPECIFICATION",
+                    body: "Maximum permissible radial vibration is <strong>2.8 mm/s RMS</strong> under full load. Exceeding 4.5 mm/s triggers automated emergency shutdown.",
+                    evidence: "doc_turb_2026.pdf (p. 42) · Latency: 148ms"
+                },
+                "Explain LanceDB vector indexing method": {
+                    table: "vector_architecture",
+                    similarity: "0.967",
+                    spec: "INDEXING ARCHITECTURE",
+                    body: "LanceDB utilizes <strong>IVF-PQ (Inverted File with Product Quantization)</strong> zero-copy columnar storage on disk, enabling sub-millisecond similarity search across 100k+ embeddings without costly GPU VRAM footprint.",
+                    evidence: "lancedb_arch_v2.md (p. 14) · Latency: 112ms"
+                },
+                "Summarize confidential safety protocol": {
+                    table: "iso_safety_standards",
+                    similarity: "0.958",
+                    spec: "CONFIDENTIAL PROTOCOL #902-B",
+                    body: "In the event of primary coolant pressure drop exceeding <strong>15 kPa/min</strong>, secondary isolation valves automatically engage within 350ms with biometric override lockout.",
+                    evidence: "iso_902_safety.enc (p. 8) · Latency: 164ms"
+                }
+            };
+
+            function runRagQuery(queryText) {
+                if (!ragOutput) return;
+                const trimmed = (queryText || '').trim();
+                if (!trimmed) return;
+
+                const responseData = ragResponses[trimmed] || {
+                    table: "general_docs",
+                    similarity: (0.91 + Math.random() * 0.08).toFixed(3),
+                    spec: "SYNTHESIZED INSIGHT",
+                    body: `LangGraph agent dynamically retrieved context for <em>"${trimmed}"</em> from LanceDB vector store and synthesized response using local Ollama LLM.`,
+                    evidence: `corpus_2026_q3.bin · Latency: ${Math.floor(120 + Math.random() * 60)}ms`
+                };
+
+                ragOutput.innerHTML = `
+                    <div class="term-log-line text-green">&gt; Initializing local LangGraph state-graph...</div>
+                    <div class="term-log-line text-blue">&gt; Querying LanceDB table: '${responseData.table}' [similarity: ${responseData.similarity}]</div>
+                    <div class="term-log-line text-yellow">&gt; Model response (on-premise Ollama / vLLM):</div>
+                    <div class="term-response-body">
+                        <strong>${responseData.spec}:</strong> ${responseData.body}
+                        <span class="evidence-tag">Evidence: ${responseData.evidence}</span>
+                    </div>
+                `;
+            }
+
+            if (btnRunRag && ragInput) {
+                btnRunRag.addEventListener('click', () => runRagQuery(ragInput.value));
+                ragInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') runRagQuery(ragInput.value);
+                });
+            }
+
+            samplePills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    const q = pill.dataset.query;
+                    if (ragInput) ragInput.value = q;
+                    runRagQuery(q);
+                });
+            });
+
+            // ------------------------------------------------------------------
+            // LIVE DEMO 2: SMARTSYNC GEOFENCE SIMULATOR
+            // ------------------------------------------------------------------
+            const btnSimCheckIn = document.getElementById('btnSimulateCheckIn');
+            const distanceVal = document.getElementById('demoDistanceVal');
+            const geoStatus = document.getElementById('demoGeoStatus');
+            const resultChip = document.getElementById('geofenceResultChip');
+
+            if (btnSimCheckIn) {
+                btnSimCheckIn.addEventListener('click', () => {
+                    btnSimCheckIn.disabled = true;
+                    btnSimCheckIn.innerHTML = `<i data-lucide="loader-2" class="spin-anim"></i> Verifying...`;
+                    if (window.lucide) lucide.createIcons();
+
+                    setTimeout(() => {
+                        const dist = (Math.random() * 2.5 + 1.5).toFixed(1);
+                        const now = new Date();
+                        const timeStr = now.toLocaleTimeString('en-US', { hour12: false });
+
+                        if (distanceVal) distanceVal.textContent = `${dist} meters (Inside)`;
+                        if (geoStatus) geoStatus.textContent = `✓ Geofence Verified & BSSID Matched`;
+                        if (resultChip) {
+                            resultChip.textContent = `✓ Attendance Recorded (${timeStr} IST)`;
+                            resultChip.style.borderColor = 'rgba(74, 222, 128, 0.4)';
+                            resultChip.style.color = '#4ade80';
+                        }
+
+                        btnSimCheckIn.innerHTML = `<i data-lucide="check-circle"></i> Checked In!`;
+                        if (window.lucide) lucide.createIcons();
+
+                        setTimeout(() => {
+                            btnSimCheckIn.disabled = false;
+                            btnSimCheckIn.innerHTML = `<i data-lucide="check-circle"></i> Simulate Attendance Check-In`;
+                            if (window.lucide) lucide.createIcons();
+                        }, 3000);
+                    }, 650);
+                });
+            }
+
+            // ------------------------------------------------------------------
+            // LIVE PROJECT CATEGORY FILTERING
+            // ------------------------------------------------------------------
+            const filterPills = document.querySelectorAll('.live-filter-pill');
+            const projectCards = document.querySelectorAll('.live-project-card');
+
+            filterPills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    filterPills.forEach(p => p.classList.remove('active'));
+                    pill.classList.add('active');
+
+                    const filter = pill.dataset.filter;
+                    projectCards.forEach(card => {
+                        const cat = card.dataset.category || '';
+                        if (filter === 'all' || cat.includes(filter)) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        }
+
+        // ----------------------------------------------------------------------
+        // 8. DOCK MAGNIFICATION & INTERACTION
+        // ----------------------------------------------------------------------
+        function initDock() {
+            const dock = document.getElementById('dock');
+            const dockItems = document.querySelectorAll('.dock-item');
+
+            if (!dock) return;
+
+            // Dock click to open window
+            dockItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const app = item.dataset.app;
+                    if (app) {
+                        openWindow(app);
+                        // Bouncing animation
+                        item.classList.add('bouncing');
+                        setTimeout(() => item.classList.remove('bouncing'), 1000);
+                    }
+                });
+            });
+
+            // Fluid Magnification on Mouse Move
+            dock.addEventListener('mousemove', (e) => {
+                const rect = dock.getBoundingClientRect();
+                const mouseX = e.clientX;
+
+                dockItems.forEach(item => {
+                    const itemRect = item.getBoundingClientRect();
+                    const itemCenter = itemRect.left + itemRect.width / 2;
+                    const distance = Math.abs(mouseX - itemCenter);
+                    const maxDistance = 140;
+
+                    if (distance < maxDistance) {
+                        const scale = 1 + 0.45 * Math.cos((distance / maxDistance) * (Math.PI / 2));
+                        item.style.transform = `scale(${scale}) translateY(-${(scale - 1) * 20}px)`;
+                    } else {
+                        item.style.transform = 'scale(1) translateY(0)';
+                    }
+                });
+            });
+
+            dock.addEventListener('mouseleave', () => {
+                dockItems.forEach(item => {
+                    item.style.transform = 'scale(1) translateY(0)';
+                });
+            });
+        }
+
+        // ----------------------------------------------------------------------
+        // 9. LIVE GALAXY / COSMIC NEBULA WALLPAPER ENGINE
+        // ----------------------------------------------------------------------
+        function initGalaxyWallpaper() {
+            const canvas = document.getElementById('galaxyCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let width, height;
+            let stars = [];
+            let shootingStars = [];
+            let nebulas = [];
+            let mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                createStars();
+                createNebulas();
+            }
+
+            window.addEventListener('resize', resize);
+
+            // Subtle parallax response to cursor motion
+            window.addEventListener('mousemove', (e) => {
+                mouse.targetX = (e.clientX - width / 2) * 0.04;
+                mouse.targetY = (e.clientY - height / 2) * 0.04;
+            });
+
+            function createNebulas() {
+                const maxDim = Math.max(width, height);
+                nebulas = [
+                    { x: width * 0.25, y: height * 0.35, radius: maxDim * 0.45, color: 'rgba(108, 92, 231, 0.22)', vx: 0.12, vy: 0.08, phase: 0 },
+                    { x: width * 0.78, y: height * 0.52, radius: maxDim * 0.52, color: 'rgba(0, 195, 255, 0.18)', vx: -0.10, vy: 0.06, phase: 1.5 },
+                    { x: width * 0.48, y: height * 0.82, radius: maxDim * 0.42, color: 'rgba(235, 77, 180, 0.16)', vx: 0.07, vy: -0.11, phase: 3.0 },
+                    { x: width * 0.65, y: height * 0.22, radius: maxDim * 0.38, color: 'rgba(32, 201, 151, 0.14)', vx: -0.08, vy: -0.07, phase: 4.5 }
+                ];
+            }
+
+            function createStars() {
+                stars = [];
+                const count = Math.min(260, Math.floor((width * height) / 3800));
+                const starColors = ['#ffffff', '#e0f2fe', '#fef3c7', '#ede9fe', '#dbeafe', '#fce7f3'];
+
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: Math.random() * 1.6 + 0.4,
+                        baseAlpha: Math.random() * 0.7 + 0.3,
+                        alpha: 0.5,
+                        twinkleSpeed: Math.random() * 0.03 + 0.01,
+                        twinklePhase: Math.random() * Math.PI * 2,
+                        depth: Math.random() * 0.75 + 0.25,
+                        color: starColors[Math.floor(Math.random() * starColors.length)]
+                    });
+                }
+            }
+
+            class ShootingStar {
+                constructor() {
+                    this.reset();
+                }
+
+                reset() {
+                    this.x = Math.random() * width * 1.1;
+                    this.y = Math.random() * height * 0.35;
+                    this.speed = Math.random() * 8 + 7;
+                    this.angle = Math.PI / 4 + (Math.random() * 0.25 - 0.12);
+                    this.dx = Math.cos(this.angle) * this.speed;
+                    this.dy = Math.sin(this.angle) * this.speed;
+                    this.opacity = 1;
+                    this.trail = [];
+                    this.active = true;
+                }
+
+                update() {
+                    this.trail.push({ x: this.x, y: this.y, opacity: this.opacity });
+                    if (this.trail.length > 22) this.trail.shift();
+
+                    this.x += this.dx;
+                    this.y += this.dy;
+                    this.opacity -= 0.016;
+
+                    if (this.opacity <= 0 || this.x > width + 100 || this.y > height + 100) {
+                        this.active = false;
+                    }
+                }
+
+                draw(ctx) {
+                    if (this.trail.length < 2) return;
+
+                    ctx.save();
+                    for (let i = 0; i < this.trail.length - 1; i++) {
+                        const p1 = this.trail[i];
+                        const p2 = this.trail[i + 1];
+                        const grad = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
+                        const a = (i / this.trail.length) * this.opacity;
+                        grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                        grad.addColorStop(1, `rgba(165, 243, 252, ${a})`);
+
+                        ctx.strokeStyle = grad;
+                        ctx.lineWidth = (i / this.trail.length) * 2.2 + 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.stroke();
+                    }
+
+                    // Comet head with glowing corona
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                    ctx.shadowBlur = 12;
+                    ctx.shadowColor = '#38bdf8';
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            let nextShootingStarTime = Date.now() + 1800;
+
+            resize();
+
+            let time = 0;
+            function render() {
+                time += 0.008;
+
+                // Smooth mouse interpolation for 3D parallax
+                mouse.x += (mouse.targetX - mouse.x) * 0.05;
+                mouse.y += (mouse.targetY - mouse.y) * 0.05;
+
+                // Deep interstellar backdrop
+                ctx.fillStyle = '#06080e';
+                ctx.fillRect(0, 0, width, height);
+
+                // Render dynamic drifting nebula clouds
+                nebulas.forEach(n => {
+                    const nx = n.x + Math.sin(time * n.vx + n.phase) * 60 + mouse.x * 0.25;
+                    const ny = n.y + Math.cos(time * n.vy + n.phase) * 60 + mouse.y * 0.25;
+
+                    const grad = ctx.createRadialGradient(nx, ny, 0, nx, ny, n.radius);
+                    grad.addColorStop(0, n.color);
+                    grad.addColorStop(0.5, n.color.replace(/[\d\.]+\)$/, '0.05)'));
+                    grad.addColorStop(1, 'transparent');
+
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, width, height);
+                });
+
+                // Render starfield
+                stars.forEach(s => {
+                    s.twinklePhase += s.twinkleSpeed;
+                    const twinkle = Math.sin(s.twinklePhase);
+                    s.alpha = s.baseAlpha + twinkle * 0.35;
+                    if (s.alpha < 0.15) s.alpha = 0.15;
+                    if (s.alpha > 1) s.alpha = 1;
+
+                    const px = s.x + mouse.x * s.depth;
+                    const py = s.y + mouse.y * s.depth;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(px, py, s.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = s.color;
+                    ctx.globalAlpha = s.alpha;
+
+                    if (s.radius > 1.3) {
+                        ctx.shadowBlur = 6;
+                        ctx.shadowColor = s.color;
+                    }
+
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                // Periodic shooting star comets
+                if (Date.now() > nextShootingStarTime) {
+                    shootingStars.push(new ShootingStar());
+                    nextShootingStarTime = Date.now() + Math.random() * 4000 + 2500;
+                }
+
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const ss = shootingStars[i];
+                    ss.update();
+                    ss.draw(ctx);
+                    if (!ss.active) {
+                        shootingStars.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(render);
+            }
+
+            render();
+        }
+    </script>
+</body>
+</html>
